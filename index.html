@@ -268,12 +268,56 @@
 
 <div style="height:1px;background:var(--color-border-default)"></div>
 
-<section data-screen-label="Backup storage" style="display:flex;align-items:center;gap:8px">
+<section data-screen-label="Backup storage" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px">
 <x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.backup }}" onChange="{{ on.backup }}" hint-size="34px,24px"></x-import>
-<div style="display:flex;flex-direction:column;gap:4px">
 <div style="font-size:14px;font-weight:600">Backup storage</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Uses the same retention settings.</div>
 </div>
+<sc-if value="{{ s.backup }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:16px;padding-inline-start:16px">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Type</div>
+<div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--color-background-neutral-subtle)">
+<sc-for list="{{ bk.typeOpts }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.pick }}" style="display:flex;align-items:center;justify-content:center;min-width:64px;height:28px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s;cursor:pointer;background:{{ t.bg }};color:{{ t.c }}">{{ t.label }}</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Retention period</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.bkRet }}" options="{{ generalOptions }}" onChange="{{ on.bkRet }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+<div style="font-weight:600">Video to backup</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ bk.items }}" as="it" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="display:flex;opacity:{{ it.op }};pointer-events:{{ it.pe }}"><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ it.on }}" onChange="{{ it.toggle }}" hint-size="34px,24px"></x-import></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-weight:500">{{ it.label }}</div>
+<sc-if value="{{ it.locked }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">At least one video type must be backed up</div></sc-if>
+</div>
+</div>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding-inline-start:42px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Stream profile</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.profile }}" options="{{ bk.profileOptions }}" onChange="{{ it.setProfile }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Upload video that happened at</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.schedule }}" options="{{ scheduleOptions }}" onChange="{{ it.setSchedule }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
 </section>
 </div>
 </form>
@@ -417,7 +461,7 @@ const OTHERS = [
 const BASE = {
   storage: true, schedule: 'all', stream: 'sub', encoding: false, profile: null, codec: 'h265', res: 'native', bitrate: '512',
   general: '30', motionOn: true, motion: '60', threshold: '20', intOn: true, intDays: '90', extOn: true, extDays: '90',
-  eventsOn: true, pre: '10', post: '5', smart: true, smartEmpty: false, backup: false, newCam: false, hasSub: true,
+  eventsOn: true, pre: '10', post: '5', smart: true, smartEmpty: false, backup: true, bkType: 'cloud', bkRet: '30', bkStorage: true, bkSchedule: 'all', bkStorageProfile: null, bkAlerts: false, bkAlertsSchedule: 'all', bkAlertsProfile: '1', newCam: false, hasSub: true,
   coreCapTB: 25, coreBaseLoad: 45, dialog: null, tip: false, toast: false,
 };
 const SCENARIOS = {
@@ -585,7 +629,7 @@ class Component extends DCLogic {
         Object.assign(n, { newCam: true, smartEmpty: true, encoding: true, profile: REC.id, codec: REC.codec, res: REC.res, bitrate: String(REC.bitrate) });
         return n;
       }),
-      pre: set('pre', ev), post: set('post', ev), smart: set('smart'), backup: set('backup'),
+      pre: set('pre', ev), post: set('post', ev), smart: set('smart'), backup: set('backup'), bkRet: set('bkRet'), bkStorage: set('bkStorage'), bkSchedule: set('bkSchedule'), bkAlerts: set('bkAlerts'),
       resetEnc: () => this.setState({ codec: 'h265', res: 'native', bitrate: String(DETECTED[s.stream].kbps) }),
       tipOn: () => this.setState({ tip: true }), tipOff: () => this.setState({ tip: false }),
       closeDlg: () => this.setState({ dialog: null }),
@@ -628,6 +672,27 @@ class Component extends DCLogic {
 
     return {
       s, raw, on, footerReduce, footerSave, ...this.profileVals(), startResize: (e) => this.startResize(e),
+      bk: {
+        profileOptions: PROFILES.map((p) => ({ value: String(p.id), label: p.name })),
+        items: (() => {
+          const only = raw.bkStorage !== raw.bkAlerts;
+          const mk = (k, label, profile, schKey, profKey) => {
+            const on = !!raw[k], locked = on && only;
+            return { label, on, locked, op: locked ? 0.5 : 1, pe: locked ? 'none' : 'auto', profile, schedule: raw[schKey],
+              toggle: (x) => { if (!x && locked) return; this.setState({ [k]: x }); },
+              setProfile: (x) => this.setState({ [profKey]: x }), setSchedule: (x) => this.setState({ [schKey]: x }) };
+          };
+          const storageDefault = String(s.encoding && raw.profile ? raw.profile : 2);
+          return [
+            mk('bkStorage', 'Storage', raw.bkStorageProfile ?? storageDefault, 'bkSchedule', 'bkStorageProfile'),
+            mk('bkAlerts', 'Alerts', raw.bkAlertsProfile, 'bkAlertsSchedule', 'bkAlertsProfile'),
+          ];
+        })(),
+        typeOpts: [{ v: 'cloud', label: 'Cloud' }, { v: 'external', label: 'External' }].map((t) => {
+          const a = raw.bkType === t.v;
+          return { label: t.label, pick: () => this.setState({ bkType: t.v }), bg: a ? 'var(--color-background-button-primary-default)' : 'transparent', c: a ? 'var(--color-primary-white)' : 'var(--color-text-default)' };
+        }),
+      },
       generalOptions: ['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` })),
       retentionOptions: [{ value: 'none', label: 'None' }, ...['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` }))],
       crumbs: ['Devices', 'Warehouse 3', 'Dock 4 — East', 'Storage'],
