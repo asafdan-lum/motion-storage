@@ -27,7 +27,7 @@
 <div style="display:flex;flex-shrink:0;gap:2px;padding:2px;border-radius:4px;background:var(--color-background-neutral-subtle)">
 <a href="Camera Storage.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Camera storage</a>
 <a href="Camera Live View.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Live view</a>
-<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-default);background:var(--color-background-neutral-subtle-100700);box-shadow:var(--shadow-sm)">Streaming profiles</a>
+<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-default);background:var(--color-background-neutral-subtle-100700);box-shadow:var(--shadow-sm)">Stream profiles</a>
 <a href="Core Status.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Core status</a>
 </div>
 </x-import>
@@ -43,11 +43,11 @@
 </sc-for>
 </nav>
 
-<div data-screen-label="Streaming profiles" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:24px 32px">
+<div data-screen-label="Stream profiles" style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:24px 32px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
 <div style="display:flex;align-items:center;gap:8px;width:320px;max-width:100%;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default)">
 <span class="ui-icon-search" style="font-size:16px;color:var(--icon-default-no-bg)"></span>
-<input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search streaming profile" style="flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--color-text-default);font:inherit;font-size:14px">
+<input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Search stream profile" style="flex:1;min-width:0;border:0;outline:none;background:transparent;color:var(--color-text-default);font:inherit;font-size:14px">
 </div>
 <x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Create profile" type="default" onClick="{{ onCreate }}" hint-size="130px,40px"></x-import>
 </div>
@@ -79,7 +79,7 @@
 </div>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<aside data-screen-label="Edit streaming profile drawer" style="position:absolute;top:0;right:0;bottom:0;z-index:10;width:480px;max-width:calc(100% - 120px);display:flex;flex-direction:column;background:var(--color-elevation-surface-default);border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-md)">
+<aside data-screen-label="Edit stream profile drawer" style="position:absolute;top:0;right:0;bottom:0;z-index:10;width:480px;max-width:calc(100% - 120px);display:flex;flex-direction:column;background:var(--color-elevation-surface-default);border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-md)">
 <div title="Close" onClick="{{ onClose }}" style="position:absolute;top:8px;left:-44px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--color-secondary-gray-600);color:var(--color-primary-white);transition:opacity .3s" style-hover="opacity:.85"><span class="ui-icon-close" style="font-size:16px"></span></div>
 <div title="Drag to resize" onMouseDown="{{ startResize }}" style="position:absolute;top:50%;left:-35px;width:14px;height:40px;margin-top:-20px;box-sizing:border-box;border-radius:7px;background:var(--color-secondary-gray-600);display:flex;align-items:center;justify-content:center;gap:2px;cursor:col-resize;z-index:1;transition:opacity .3s" style-hover="opacity:.85">
 <div style="width:2px;height:16px;border-radius:1px;background:var(--color-primary-white)"></div>
@@ -175,7 +175,7 @@ const MENU = [
   ['Person directory', 'ui-icon-user', 'open'], ['Persons', '', 'child'], ['Groups', '', 'child'],
   ['Uniform directory', 'ui-icon-users'], ['Custom objects', 'ui-icon-custom-object'],
   ['Doors directory', 'ui-icon-doors', 'closed'], ['Vehicles directory', 'ui-icon-object-vehicle', 'closed'],
-  ['Event tags', 'ui-icon-list-view'], ['Time schedule', 'ui-icon-calendar'], ['Streaming profiles', 'ui-icon-stream'],
+  ['Event tags', 'ui-icon-list-view'], ['Time schedule', 'ui-icon-calendar'], ['Stream profiles', 'ui-icon-stream'],
   ['Youtube', 'ui-icon-youtube'], ['Entrances', 'ui-icon-login-firewall'], ['Variables', 'ui-icon-terminal'],
   ['Tags', 'ui-icon-tag'], ['Shelves', 'ui-icon-container'], ['Zones', 'ui-icon-zone-region'],
   ['Map objects', 'ui-icon-map-object'], ['Webhooks', 'ui-icon-webhook'], ['Contacts', 'ui-icon-user', 'closed'],
@@ -222,9 +222,9 @@ class Component extends DCLogic {
         { value: 'archives', label: 'Archives', icon: 'ui-icon-archive-sidebar' },
         { value: 'cases', label: 'Cases', icon: 'ui-icon-menu-folder-sidebar' },
       ],
-      crumbs: ['Organization database', 'Streaming profiles'],
+      crumbs: ['Organization database', 'Stream profiles'],
       menu: MENU.map(([label, icon, kind]) => {
-        const a = label === 'Streaming profiles';
+        const a = label === 'Stream profiles';
         return {
           label, icon, w: a ? 500 : 400,
           chev: kind === 'open' || kind === 'closed' ? 'ui-icon-expand-arrow' : '',
@@ -246,7 +246,7 @@ class Component extends DCLogic {
         open: () => this.open(r), enter: () => this.setState({ hover: r.id }),
         del: (e) => { e.stopPropagation(); this.setState((s) => ({ rows: s.rows.filter((x) => x.id !== r.id), edit: s.edit === r.id ? null : s.edit })); },
       })),
-      drawerOpen: !!d, drawerTitle: edit === 'new' ? 'Create streaming profile' : 'Edit streaming profile',
+      drawerOpen: !!d, drawerTitle: edit === 'new' ? 'Create stream profile' : 'Edit stream profile',
       d: d || {}, codecOptions: CODECS, resOptions: RES,
       f: { name: set('name'), codec: set('codec'), res: set('res'), bitrate: set('bitrate'), minBitrate: set('minBitrate'), maxBitrate: set('maxBitrate'), fps: set('fps') },
       typeOpts: typeOpts(d && d.type, set('type'), false), isCbr: !d || d.type !== 'vbr', isVbr: !!d && d.type === 'vbr', err: vbrErr(d), locked: false, lockNote: '',

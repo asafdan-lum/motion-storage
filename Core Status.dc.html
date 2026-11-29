@@ -27,7 +27,7 @@
 <div style="display:flex;flex-shrink:0;gap:2px;padding:2px;border-radius:4px;background:var(--color-background-neutral-subtle)">
 <a href="Camera Storage.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Camera storage</a>
 <a href="Camera Live View.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Live view</a>
-<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Streaming profiles</a>
+<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Stream profiles</a>
 <a href="Core Status.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-default);background:var(--color-background-neutral-subtle-100700);box-shadow:var(--shadow-sm)">Core status</a>
 </div>
 </x-import>
@@ -79,7 +79,7 @@
 </div>
 <span onMouseEnter="{{ tipShow }}" onMouseLeave="{{ tipHide }}" style="cursor:{{ enc.cursor }}">{{ enc.label }}</span>
 <sc-if value="{{ tipOpen }}" hint-placeholder-val="{{ false }}">
-<div onMouseEnter="{{ tipShow }}" onMouseLeave="{{ tipHide }}" style="position:absolute;top:50px;left:0;right:0;z-index:30;padding:12px 16px;border-radius:4px;background:var(--color-primary-white);color:var(--color-secondary-gray-900);box-shadow:var(--shadow-md);font-size:14px;line-height:20px;text-wrap:pretty">The streaming profiles selected for the cameras on this core are overloading the Core. Manually replace the encoding profiles or <span onClick="{{ openConfirm }}" style="color:var(--color-primary-500);text-decoration:underline;cursor:pointer">reset all cameras to their defaults</span>.</div>
+<div onMouseEnter="{{ tipShow }}" onMouseLeave="{{ tipHide }}" style="position:absolute;top:50px;left:0;right:0;z-index:30;padding:12px 16px;border-radius:4px;background:var(--color-primary-white);color:var(--color-secondary-gray-900);box-shadow:var(--shadow-md);font-size:14px;line-height:20px;text-wrap:pretty">The stream profiles selected for the cameras on this core are overloading the Core. Manually replace the encoding profiles or <span onClick="{{ openConfirm }}" style="color:var(--color-primary-500);text-decoration:underline;cursor:pointer">reset all cameras to their defaults</span>.</div>
 </sc-if>
 </div>
 
