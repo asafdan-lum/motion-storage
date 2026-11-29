@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/colors.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/dark.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/typography.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/icons.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/base.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/styles.css">
+<script src="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/_ds_bundle.js"></script>
+<style>html,body{height:100%;margin:0;background:#101828}a{color:#9bacf2;text-decoration:none}a:hover{color:#6575bf}input[type=number]::-webkit-inner-spin-button{opacity:.4}</style>
+</helmet>
+<div class="dark-theme" style="display:flex;height:100vh;min-height:0;font-family:var(--font-sans);background:var(--color-elevation-surface-default);color:var(--color-text-default);font-size:14px;line-height:20px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Sidebar" items="{{ navItems }}" value="devices" logo-src="assets/logo-mark-alt.svg" hint-size="65px,100%"></x-import>
+<main style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.HeaderBar" breadcrumbs="{{ crumbs }}" hint-size="100%,49px">
+<div style="display:flex;flex-shrink:0;gap:2px;padding:2px;border-radius:4px;background:var(--color-background-neutral-subtle)">
+<a href="Camera Storage.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-default);background:var(--color-background-neutral-subtle-100700);box-shadow:var(--shadow-sm)">Camera storage</a>
+<a href="Camera Live View.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Live view</a>
+<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Stream profiles</a>
+<a href="Core Status.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Core status</a>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Save" type="primary" disabled="{{ v.invalid }}" onClick="{{ on.save }}" hint-size="64px,32px"></x-import>
+</x-import>
+<div style="flex:1;min-height:0;display:flex">
+<nav style="width:220px;min-width:220px;border-right:1px solid var(--color-border-default);padding:16px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;background:var(--color-elevation-surface-subtlest)">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="8">
+<a href="{{ t.href }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:4px;cursor:pointer;font-size:14px;font-weight:{{ t.w }};color:{{ t.c }};background:{{ t.bg }}" style-hover="background:var(--color-background-neutral-subtle)"><span class="{{ t.icon }}" style="font-size:16px;color:{{ t.ic }}"></span><span>{{ t.label }}</span></a>
+</sc-for>
+<div style="height:1px;background:var(--color-border-default);margin:8px 4px"></div>
+<div style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:4px;cursor:pointer;font-size:14px;color:var(--color-text-default)" style-hover="background:var(--color-background-neutral-subtle)"><span class="ui-icon-monitoring" style="font-size:16px;color:var(--icon-default-no-bg)"></span><span>Monitoring</span></div>
+</nav>
+<div style="flex:1;min-width:0;overflow-y:auto">
+<div style="display:flex;flex-wrap:wrap;gap:40px;padding:32px 40px 80px;align-items:flex-start">
+
+<form style="flex:1 1 520px;max-width:580px;min-width:0;display:flex;flex-direction:column;gap:24px" onSubmit="{{ on.noop }}">
+<div data-screen-label="General storage" style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600;color:var(--color-text-bold)">Storage</h2>
+<div style="font-size:13px;color:var(--color-text-subtle)">Set how long this camera's footage is kept on the Core</div>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.storage }}" onChange="{{ on.storage }}" hint-size="34px,24px"></x-import>
+</div>
+<div style="height:1px;background:var(--color-border-default)"></div>
+
+<div style="display:flex;flex-direction:column;gap:24px;opacity:{{ v.dim }};pointer-events:{{ v.pe }}">
+
+<section data-screen-label="Recording stream" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:12px">
+<h4 style="flex:1;margin:0;font-size:16px;line-height:24px;font-weight:600">Recording stream</h4>
+<div title="Prototype only: simulate a camera with or without a sub stream" style="display:flex;align-items:center;gap:8px;padding:2px 8px 2px 2px;border:1px dashed var(--color-violet-500);border-radius:4px;font-size:12px;line-height:20px;color:var(--color-text-accent-violet)">
+<span style="display:flex;align-items:center;height:20px;padding:0 6px;border-radius:2px;background:var(--color-violet-500);color:var(--color-primary-white);font-size:10px;line-height:16px;font-weight:600;letter-spacing:.04em">SCENARIO</span>
+<span>Sub stream detected</span>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.hasSub }}" onChange="{{ on.hasSub }}" hint-size="34px,24px"></x-import>
+</div>
+</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">One setting for all retention types: General, Motion and Events</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ streams }}" as="o" hint-placeholder-count="2">
+<div onClick="{{ o.pick }}" style="display:flex;align-items:flex-start;gap:8px;cursor:{{ o.cur }}">
+<span style="display:flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;margin-top:2px;border-radius:50%;border:2px solid {{ o.ring }};background:{{ o.fill }};box-sizing:border-box;opacity:{{ o.op }}">
+<sc-if value="{{ o.sel }}" hint-placeholder-val="{{ false }}"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-elevation-surface-default)"></span></sc-if>
+</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;flex-direction:column;gap:4px;opacity:{{ o.op }}">
+<span style="font-size:14px;font-weight:600">{{ o.label }}</span>
+<span style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ o.desc }}</span>
+</div>
+<sc-if value="{{ o.avail }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:2px;font-size:12px;line-height:16px">
+<sc-for list="{{ o.attrs }}" as="a" hint-placeholder-count="4">
+<div style="display:flex;gap:4px"><span style="color:var(--color-text-subtle)">{{ a.k }}</span><span style="color:var(--color-text-default)">{{ a.v }}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ o.missing }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Not detected on this camera</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.encoding }}" onChange="{{ on.encoding }}" hint-size="34px,24px"></x-import>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:600">Encoding</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">When off, the camera stream is stored as-is (passthrough)</div>
+</div>
+</div>
+<sc-if value="{{ s.encoding }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:16px;padding-inline-start:42px">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:4px">
+<div>Stream profile</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ pf.summary }}</div>
+</div>
+<div ref="{{ pf.ref }}" style="position:relative;width:240px;min-width:240px">
+<div onClick="{{ pf.toggle }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;box-sizing:border-box;border:1px solid {{ pf.border }};border-radius:4px;background:var(--color-background-input-default);cursor:pointer">
+<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:{{ pf.labelColor }}">{{ pf.label }}</span>
+<span class="ui-icon-expand-arrow" style="font-size:12px;color:var(--icon-default-no-bg);transform:{{ pf.chev }}"></span>
+</div>
+<sc-if value="{{ pf.open }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:44px;left:0;right:0;z-index:20;display:flex;flex-direction:column;padding:8px 0;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-elevation-surface-subtle);box-shadow:var(--shadow-md)">
+<div style="padding:0 8px 8px">
+<input value="{{ pf.q }}" onChange="{{ pf.search }}" placeholder="Search stream profiles..." style="width:100%;height:36px;padding:0 12px;box-sizing:border-box;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-elevation-surface-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+</div>
+<sc-if value="{{ pf.cbrOnly }}" hint-placeholder-val="{{ false }}"><div style="padding:0 16px 8px;font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ pf.cbrNote }}</div></sc-if>
+<div style="max-height:220px;overflow-y:auto;display:flex;flex-direction:column">
+<sc-for list="{{ pf.items }}" as="o" hint-placeholder-count="4">
+<div onClick="{{ o.pick }}" style="display:flex;flex-direction:column;padding:8px 16px;cursor:pointer;background:{{ o.bg }}" style-hover="background:var(--color-background-neutral-subtle-100700)">
+<span style="font-size:14px;line-height:20px;color:{{ o.c }}">{{ o.name }}</span>
+<span style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ o.meta }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ pf.none }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 16px;font-size:12px;color:var(--color-text-subtle)">Try a different name.</div></sc-if>
+</div>
+<div onClick="{{ pf.create }}" style="display:flex;align-items:center;gap:8px;margin-top:4px;padding:8px 16px;cursor:pointer;color:var(--color-icon-selected)" style-hover="background:var(--color-background-neutral-subtle-100700)"><span class="ui-icon-plus" style="font-size:16px"></span><span>Stream profile</span></div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<div style="height:1px;background:var(--color-border-default)"></div>
+
+<section data-screen-label="Retention" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h4 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Retention</h4>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Videos might be erased earlier if storage space is limited</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:600">General</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">All recorded footage within the storage schedule</div>
+<sc-if value="{{ v.eg.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.eg.color }}"><span class="{{ v.eg.icon }}" style="font-size:14px"></span>{{ v.eg.text }}</div></sc-if>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.general }}" options="{{ generalOptions }}" onChange="{{ on.general }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:600">Motion</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage with motion after General footage is deleted</div>
+<sc-if value="{{ v.em.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.em.color }}"><span class="{{ v.em.icon }}" style="font-size:14px"></span>{{ v.em.text }}</div></sc-if>
+<sc-if value="{{ v.errMotion }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-alert-default)"><span class="ui-icon-warning" style="font-size:14px"></span>{{ v.errMotion }}</div></sc-if>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ v.motionVal }}" options="{{ retentionOptions }}" onChange="{{ on.motion }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+<div style="display:flex;gap:16px;padding-inline-start:16px;opacity:{{ v.motionSubDim }};pointer-events:{{ v.motionSubPe }}">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div>Motion threshold</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:260px">Footage is kept when motion in a part of the frame is above this level. Lower keeps more</div>
+</div>
+<div style="position:relative;width:160px;flex-shrink:0">
+<input type="number" min="1" max="100" value="{{ s.threshold }}" onChange="{{ on.threshold }}" style="width:100%;height:40px;padding:8px 42px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:600">Events</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage with events after Motion footage is deleted</div>
+<sc-if value="{{ v.ei.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.ei.color }}"><span class="{{ v.ei.icon }}" style="font-size:14px"></span>{{ v.ei.text }}</div></sc-if>
+<sc-if value="{{ v.errInt }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-alert-default)"><span class="ui-icon-warning" style="font-size:14px"></span>{{ v.errInt }}</div></sc-if>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ v.eventsVal }}" options="{{ retentionOptions }}" onChange="{{ on.events }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+<div style="display:flex;gap:16px;padding-inline-start:16px;opacity:{{ v.eventsSubDim }};pointer-events:{{ v.eventsSubPe }}">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ raw.intOn }}" onChange="{{ on.intOn }}" hint-size="34px,24px"></x-import>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div>Internal events</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Triggered by Lumana cameras</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ raw.extOn }}" onChange="{{ on.extOn }}" hint-size="34px,24px"></x-import>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div>External events</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Triggered through integrations</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div>Storage schedule</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Applies to General, Motion and Events recording.</div>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.schedule }}" options="{{ scheduleOptions }}" onChange="{{ on.schedule }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+
+</section>
+
+<div style="height:1px;background:var(--color-border-default)"></div>
+
+<section data-screen-label="Smart storage" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.smart }}" onChange="{{ on.smart }}" hint-size="34px,24px"></x-import>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:600">Smart storage</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Save alert videos in high resolution from the main stream, regardless of the recording stream settings above.</div>
+</div>
+</div>
+<sc-if value="{{ s.smart }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:16px;padding-inline-start:42px">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-default)"><span class="ui-icon-storage" style="font-size:16px;color:var(--color-icon-default)"></span>{{ v.smartStatus }}</div>
+<div style="display:flex;gap:8px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Retention is not guaranteed – smart storage clips are deleted when space is needed.</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ v.showPrePost }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div>Pre-event duration</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Shared by Motion, Events and Smart storage</div>
+</div>
+<div style="position:relative;width:210px">
+<input type="number" min="0" max="30" value="{{ s.pre }}" onChange="{{ on.pre }}" style="width:100%;height:40px;padding:8px 48px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">sec</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Post-event duration</div>
+<div style="position:relative;width:210px">
+<input type="number" min="0" max="30" value="{{ s.post }}" onChange="{{ on.post }}" style="width:100%;height:40px;padding:8px 48px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">sec</span>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<div style="height:1px;background:var(--color-border-default)"></div>
+
+<section data-screen-label="Backup storage" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:8px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.backup }}" onChange="{{ on.backup }}" hint-size="34px,24px"></x-import>
+<div style="font-size:14px;font-weight:600">Backup storage</div>
+</div>
+<sc-if value="{{ s.backup }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:16px;padding-inline-start:16px">
+<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Type</div>
+<div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--color-background-neutral-subtle)">
+<sc-for list="{{ bk.typeOpts }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.pick }}" style="display:flex;align-items:center;justify-content:center;min-width:64px;height:28px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s;cursor:pointer;background:{{ t.bg }};color:{{ t.c }}">{{ t.label }}</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Retention period</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.bkRet }}" options="{{ generalOptions }}" onChange="{{ on.bkRet }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+</div>
+<div style="font-weight:600">Video to backup</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<sc-for list="{{ bk.items }}" as="it" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="display:flex;opacity:{{ it.op }};pointer-events:{{ it.pe }}"><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ it.on }}" onChange="{{ it.toggle }}" hint-size="34px,24px"></x-import></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-weight:500">{{ it.label }}</div>
+<sc-if value="{{ it.locked }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">At least one video type must be backed up</div></sc-if>
+</div>
+</div>
+<sc-if value="{{ it.on }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding-inline-start:42px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Stream profile</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.profile }}" options="{{ bk.profileOptions }}" onChange="{{ it.setProfile }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;min-width:0">Upload video that happened at</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.schedule }}" options="{{ scheduleOptions }}" onChange="{{ it.setSchedule }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+</div>
+</form>
+
+
+
+</div>
+</div>
+</div>
+</main>
+
+<sc-if value="{{ v.dlgReduce }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--color-backdrop-dialog)">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Modal" title="Reduce retention" width="{{ 520 }}" compact="{{ true }}" onClose="{{ on.closeDlg }}" footer="{{ footerReduce }}" hint-size="520px,300px">
+<div style="display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px">
+<sc-for list="{{ v.reductions }}" as="r" hint-placeholder-count="1">
+<div style="display:flex;gap:8px"><span class="ui-icon-warning" style="font-size:16px;color:var(--color-icon-warning);margin-top:2px"></span><span>Footage older than {{ r.days }} days in {{ r.name }} will be permanently deleted at the next cleanup.</span></div>
+</sc-for>
+</div>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.dlgSave }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--color-backdrop-dialog)">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Modal" title="Retention targets can't be met" width="{{ 560 }}" compact="{{ true }}" onClose="{{ on.closeDlg }}" footer="{{ footerSave }}" hint-size="560px,420px">
+<div style="display:flex;flex-direction:column;gap:20px;font-size:14px;line-height:20px">
+<sc-if value="{{ v.cut }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:4px;background:var(--color-background-warning-default);color:var(--color-icon-warning)"><span class="ui-icon-warning" style="font-size:16px"></span>General retention on this Core will be reduced to {{ v.pct }}% of target</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;font-weight:500;color:var(--color-text-subtle)">This camera</div>
+<sc-for list="{{ v.unmet }}" as="u" hint-placeholder-count="1">
+<div style="display:flex;justify-content:space-between"><span>{{ u.name }}</span><span>{{ u.target }} → <span style="color:var(--color-icon-warning)">{{ u.est }} days</span></span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;font-weight:500;color:var(--color-text-subtle)">Other cameras on this Core · General retention</div>
+<sc-for list="{{ v.others }}" as="o" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between"><span>{{ o.name }}</span><span style="color:var(--color-text-subtle)">{{ o.from }} → {{ o.to }} days</span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ v.highLoad }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:4px;background:var(--color-background-warning-default);color:var(--color-icon-warning)"><span class="ui-icon-warning" style="font-size:16px"></span>Encoding load will reach {{ v.load }}% of Core capacity</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.toast }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:4px;background:var(--color-elevation-surface-overlay-default);border:1px solid var(--color-border-default);box-shadow:inset 3px 0 0 var(--color-text-success-default),var(--shadow-md)"><span class="ui-icon-checkmark" style="color:var(--color-text-success-default)"></span>Storage settings saved</div>
+</sc-if>
+<sc-if value="{{ nd.open }}" hint-placeholder-val="{{ false }}">
+<aside data-screen-label="Create stream profile drawer" style="position:fixed;top:0;right:0;bottom:0;z-index:30;width:480px;max-width:calc(100% - 120px);display:flex;flex-direction:column;background:var(--color-elevation-surface-default);border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-md)">
+<div title="Close" onClick="{{ nd.close }}" style="position:absolute;top:8px;left:-44px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--color-secondary-gray-600);color:var(--color-primary-white);transition:opacity .3s" style-hover="opacity:.85"><span class="ui-icon-close" style="font-size:16px"></span></div>
+<div title="Drag to resize" onMouseDown="{{ startResize }}" style="position:absolute;top:50%;left:-35px;width:14px;height:40px;margin-top:-20px;box-sizing:border-box;border-radius:7px;background:var(--color-secondary-gray-600);display:flex;align-items:center;justify-content:center;gap:2px;cursor:col-resize;z-index:1;transition:opacity .3s" style-hover="opacity:.85">
+<div style="width:2px;height:16px;border-radius:1px;background:var(--color-primary-white)"></div>
+<div style="width:2px;height:16px;border-radius:1px;background:var(--color-primary-white)"></div>
+</div>
+<div style="display:flex;align-items:center;flex-shrink:0;height:49px;padding:0 24px;border-bottom:1px solid var(--color-border-default)"><span style="font-size:16px;line-height:24px;font-weight:500">Create stream profile</span></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Name</div><input value="{{ nd.d.name }}" onChange="{{ nd.f.name }}" placeholder="Enter profile name" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:4px;font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)"><span>Profile type</span>
+<span onMouseEnter="{{ ptip.show }}" onMouseLeave="{{ ptip.hide }}" style="position:relative;display:flex;cursor:help">
+<span class="ui-icon-info" style="font-size:16px;color:var(--icon-default-no-bg)"></span>
+<sc-if value="{{ ptip.open }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:24px;left:-12px;z-index:40;width:320px;display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-elevation-surface-subtle);box-shadow:var(--shadow-md);font-size:12px;line-height:18px;font-weight:400;color:var(--color-text-default);cursor:default">
+<div><span style="font-weight:500">CBR (constant bitrate)</span> streams at a fixed bitrate, so bandwidth and storage use are predictable. Used for local live view, remote live view and storage.</div>
+<div><span style="font-weight:500">VBR (variable bitrate)</span> adjusts the bitrate between a min and max based on scene activity, which saves bandwidth on static scenes. Used for remote live view only.</div>
+</div>
+</sc-if>
+</span></div>
+<div style="display:flex;align-self:flex-start;gap:2px;padding:3px;border-radius:999px;background:var(--color-background-neutral-subtle)">
+<sc-for list="{{ nd.typeOpts }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.pick }}" style="display:flex;align-items:center;justify-content:center;min-width:64px;height:28px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s;cursor:{{ t.cur }};opacity:{{ t.op }};background:{{ t.bg }};color:{{ t.c }};box-shadow:{{ t.sh }}">{{ t.label }}</div>
+</sc-for>
+</div>
+<sc-if value="{{ nd.locked }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ nd.lockNote }}</div></sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Codec</div><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ nd.d.codec }}" options="{{ codecOptions }}" onChange="{{ nd.f.codec }}" style="width:100%" hint-size="100%,40px"></x-import></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Resolution</div><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ nd.d.res }}" options="{{ resOptions }}" onChange="{{ nd.f.res }}" style="width:100%" hint-size="100%,40px"></x-import></div>
+<sc-if value="{{ nd.isCbr }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Bitrate (kbps)</div><input type="number" min="64" step="64" value="{{ nd.d.bitrate }}" onChange="{{ nd.f.bitrate }}" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">FPS</div><input type="number" min="1" max="60" step="1" value="{{ nd.d.fps }}" onChange="{{ nd.f.fps }}" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+</div>
+</sc-if>
+<sc-if value="{{ nd.isVbr }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Min bitrate (kbps)</div><input type="number" min="64" step="64" value="{{ nd.d.minBitrate }}" onChange="{{ nd.f.minBitrate }}" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">Max bitrate (kbps)</div><input type="number" min="64" step="64" value="{{ nd.d.maxBitrate }}" onChange="{{ nd.f.maxBitrate }}" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+</div>
+<sc-if value="{{ nd.err }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-error-default)">Max bitrate must be greater than min bitrate</div></sc-if>
+</div>
+<div style="display:flex;gap:16px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;line-height:20px;font-weight:500;color:var(--color-text-subtle)">FPS</div><input type="number" min="1" max="60" step="1" value="{{ nd.d.fps }}" onChange="{{ nd.f.fps }}" style="width:100%;height:40px;padding:8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)"></div>
+<div style="flex:1;min-width:0"></div>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;padding:16px 24px;border-top:1px solid var(--color-border-default)">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Cancel" type="default" size="m" onClick="{{ nd.close }}" hint-size="80px,40px"></x-import>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Create" type="primary" size="m" disabled="{{ nd.invalid }}" onClick="{{ nd.save }}" hint-size="80px,40px"></x-import>
+</div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scenario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;default&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype state&quot;,&quot;options&quot;:[&quot;default&quot;,&quot;motionOnly&quot;,&quot;internalOnly&quot;,&quot;externalOnly&quot;,&quot;none&quot;,&quot;encoding&quot;,&quot;smartEmpty&quot;,&quot;notMet&quot;,&quot;newCamera&quot;,&quot;mainOnly&quot;,&quot;newCameraMainOnly&quot;,&quot;highLoad&quot;,&quot;dialogReduce&quot;,&quot;dialogSave&quot;]}}">
+const PROFILES = [
+  { id: 1, name: 'High quality', type: 'cbr', codec: 'h265', res: 'native', bitrate: 4096, fps: 25 },
+  { id: 2, name: 'Balanced', type: 'cbr', codec: 'h265', res: '1080p', bitrate: 2048, fps: 15 },
+  { id: 3, name: 'Low bandwidth', type: 'cbr', codec: 'h264', res: '720p', bitrate: 1024, fps: 15 },
+  { id: 4, name: 'Remote site', type: 'vbr', codec: 'h264', res: '480p', minBitrate: 256, maxBitrate: 768, fps: 10 },
+  { id: 5, name: 'Mobile', type: 'vbr', codec: 'h264', res: '360p', minBitrate: 192, maxBitrate: 512, fps: 10 },
+  { id: 6, name: 'Archive efficient', type: 'cbr', codec: 'av1', res: '1080p', bitrate: 1536, fps: 15 },
+  { id: 7, name: 'AV1 native', type: 'cbr', codec: 'av1', res: 'native', bitrate: 4096, fps: 25 },
+  { id: 8, name: 'Recommended storage profile', type: 'cbr', codec: 'h265', res: '720p', bitrate: 700, fps: 25 },
+];
+const REC = PROFILES.find((p) => p.id === 8);
+
+const TYPES = [{ value: 'cbr', label: 'CBR' }, { value: 'vbr', label: 'VBR' }];
+const kbps = (p) => (p.type === 'vbr' ? `${Number(p.minBitrate).toLocaleString()}–${Number(p.maxBitrate).toLocaleString()} kbps` : `${Number(p.bitrate).toLocaleString()} kbps`);
+const typeOpts = (cur, set, locked) => TYPES.map((t) => { const a = cur === t.value, dis = locked && t.value !== 'cbr';
+  return { label: t.label, pick: () => { if (!dis) set(t.value); }, bg: a ? 'var(--color-background-button-primary-default)' : 'transparent', c: a ? 'var(--color-primary-white)' : 'var(--color-text-default)', sh: 'none', op: dis ? 0.32 : 1, cur: dis ? 'default' : 'pointer' }; });
+const vbrErr = (d) => !!d && d.type === 'vbr' && Number(d.minBitrate) > 0 && Number(d.maxBitrate) > 0 && Number(d.maxBitrate) <= Number(d.minBitrate);
+const okP = (d) => !!(d && d.name.trim() && Number(d.fps) > 0 && (d.type === 'vbr' ? Number(d.minBitrate) > 0 && !vbrErr(d) && Number(d.maxBitrate) > 0 : Number(d.bitrate) > 0));
+const norm = (d) => ({ ...d, name: d.name.trim(), bitrate: Number(d.bitrate), minBitrate: Number(d.minBitrate), maxBitrate: Number(d.maxBitrate), fps: Number(d.fps) });
+const NEWP = { type: 'cbr', codec: 'h265', res: '1080p', bitrate: 2048, minBitrate: 1024, maxBitrate: 4096, fps: 15 };
+const DETECTED = {
+  main: { codec: 'H.265', res: '2560×1440', kbps: 4096, fps: 25 },
+  sub: { codec: 'H.264', res: '640×360', kbps: 512, fps: 15 },
+};
+const OTHERS = [
+  { name: 'Lobby', days: 30 }, { name: 'Parking entrance', days: 45 }, { name: 'Loading dock 2', days: 30 },
+  { name: 'Reception', days: 14 }, { name: 'Back office', days: 30 },
+];
+const BASE = {
+  storage: true, schedule: 'all', stream: 'sub', encoding: false, profile: null, codec: 'h265', res: 'native', bitrate: '512',
+  general: '30', motionOn: true, motion: '60', threshold: '20', intOn: true, intDays: '90', extOn: true, extDays: '90',
+  eventsOn: true, pre: '10', post: '5', smart: true, smartEmpty: false, backup: true, bkType: 'cloud', bkRet: '30', bkStorage: true, bkSchedule: 'all', bkStorageProfile: null, bkAlerts: false, bkAlertsSchedule: 'all', bkAlertsProfile: '1', newCam: false, hasSub: true,
+  coreCapTB: 25, coreBaseLoad: 45, dialog: null, tip: false, toast: false,
+};
+const SCENARIOS = {
+  default: {},
+  motionOnly: { intOn: false, extOn: false },
+  internalOnly: { motionOn: false, extOn: false },
+  externalOnly: { motionOn: false, intOn: false },
+  none: { motionOn: false, eventsOn: false, smart: false },
+  encoding: { encoding: true, profile: 2, codec: 'h265', res: '1080p', bitrate: '2048' },
+  smartEmpty: { smartEmpty: true },
+  notMet: { coreCapTB: 18 },
+  newCamera: { newCam: true, smartEmpty: true },
+  mainOnly: { hasSub: false },
+  newCameraMainOnly: { newCam: true, smartEmpty: true, hasSub: false },
+  highLoad: { encoding: true, profile: 7, codec: 'av1', res: 'native', bitrate: '4096', coreBaseLoad: 72 },
+  dialogReduce: { __current: { motion: '30', extOn: false }, dialog: 'reduce' },
+  dialogSave: { coreCapTB: 18, encoding: true, profile: 7, codec: 'av1', res: 'native', bitrate: '4096', coreBaseLoad: 72, dialog: 'save' },
+};
+const TIERS = ['general', 'motion', 'int', 'ext'];
+
+class Component extends DCLogic {
+  state = { ...this.preset(this.props.scenario || 'default'), profiles: PROFILES, pfOpen: false, pfQ: '', nd: null, tipOpen: false };
+  pfRef = React.createRef();
+  componentDidMount() {
+    this.onDoc = (e) => { if (this.state.pfOpen && this.pfRef.current && !this.pfRef.current.contains(e.target)) this.setState({ pfOpen: false }); };
+    this.onKey = (e) => { if (e.key === 'Escape') this.setState({ pfOpen: false, nd: null }); };
+    document.addEventListener('mousedown', this.onDoc); window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { document.removeEventListener('mousedown', this.onDoc); window.removeEventListener('keydown', this.onKey); }
+  pickProfile(p) { this.setState({ profile: p.id, codec: p.codec, res: p.res, bitrate: String(p.bitrate), pfOpen: false, pfQ: '' }); }
+  profileVals() {
+    const st = this.state, codecL = { h264: 'H.264', h265: 'H.265', av1: 'AV1' }, resL = (r) => (r === 'native' ? 'Native' : r);
+    const meta = (p) => `${p.type.toUpperCase()} · ${codecL[p.codec]} · ${resL(p.res)} · ${kbps(p)} · ${p.fps} fps`;
+    const sel = st.profiles.find((p) => p.id === st.profile);
+    const items = st.profiles.filter((p) => p.type === 'cbr' && p.name.toLowerCase().includes(st.pfQ.trim().toLowerCase()));
+    const d = st.nd;
+    const setD = (k) => (e) => { const v = e && e.target ? e.target.value : e; this.setState((s) => ({ nd: { ...s.nd, [k]: v } })); };
+    return {
+      ptip: { open: st.tipOpen, show: () => this.setState({ tipOpen: true }), hide: () => this.setState({ tipOpen: false }) },
+      pf: {
+        ref: this.pfRef, open: st.pfOpen, q: st.pfQ,
+        label: sel ? sel.name : 'Select stream profile', labelColor: sel ? 'var(--color-text-default)' : 'var(--color-text-subtle)',
+        summary: sel ? meta(sel) : 'Choose a profile from the organization database',
+        border: st.pfOpen ? 'var(--color-border-input-pressed)' : 'var(--color-border-input-default)', chev: st.pfOpen ? 'rotate(180deg)' : 'none',
+        toggle: () => this.setState((s) => ({ pfOpen: !s.pfOpen })),
+        search: (e) => this.setState({ pfQ: e.target.value }), none: items.length === 0, cbrOnly: true, cbrNote: 'Storage supports CBR profiles only',
+        items: items.map((p) => ({ name: p.name, meta: meta(p), pick: () => this.pickProfile(p),
+          bg: p.id === st.profile ? 'var(--color-background-neutral-subtle-100700)' : 'transparent',
+          c: p.id === st.profile ? 'var(--color-icon-selected)' : 'var(--color-text-default)' })),
+        create: () => this.setState({ pfOpen: false, nd: { ...NEWP, name: st.pfQ.trim() } }),
+      },
+      nd: {
+        open: !!d, d: d || {}, f: { name: setD('name'), codec: setD('codec'), res: setD('res'), bitrate: setD('bitrate'), minBitrate: setD('minBitrate'), maxBitrate: setD('maxBitrate'), fps: setD('fps') },
+        typeOpts: typeOpts('cbr', setD('type'), true), isCbr: true, isVbr: false, err: false, locked: true, lockNote: 'Storage supports CBR profiles only',
+        invalid: !okP(d),
+        close: () => this.setState({ nd: null }),
+        save: () => { const p = { ...norm(d), type: 'cbr', id: Date.now() };
+          this.setState((s) => ({ profiles: [...s.profiles, p], nd: null })); this.pickProfile(p); },
+      },
+    };
+  }
+
+  preset(name) {
+    const sc = SCENARIOS[name] || {};
+    const { __current, ...rest } = sc;
+    const st = { ...BASE, ...rest };
+    if (!st.hasSub) {
+      st.stream = 'main';
+      if (!rest.encoding && !rest.profile) st.bitrate = String(DETECTED.main.kbps);
+      if (st.newCam) Object.assign(st, { encoding: true, profile: REC.id, codec: REC.codec, res: REC.res, bitrate: String(REC.bitrate) });
+    }
+    this.saved = { ...st };
+    return { ...st, ...(__current || {}) };
+  }
+  componentDidUpdate(prev) {
+    if (prev.scenario !== this.props.scenario) this.setState(this.preset(this.props.scenario || 'default'));
+  }
+
+  calc(s) {
+    const n = (k) => Math.max(0, parseInt(s[k]) || 0);
+    const det = DETECTED[s.stream];
+    const kbps = s.encoding ? n('bitrate') : det.kbps;
+    const sched = { all: 1, weekdays: 5 / 7, business: 50 / 168 }[s.schedule];
+    const r = kbps * 0.0108;
+    const thr = n('threshold');
+    const mf = s.newCam ? 0.3 : Math.min(0.6, Math.max(0.05, 0.55 - thr * 0.0125));
+    const ef = s.intOn && s.extOn ? 0.08 : s.intOn ? 0.06 : s.extOn ? 0.04 : 0;
+    const Dg = n('general'), Dm = s.motionOn ? n('motion') : 0;
+    const De = Math.max(s.intOn ? n('intDays') : 0, s.extOn ? n('extDays') : 0);
+    const genGB = r * sched * Dg;
+    const restGB = (s.motionOn ? r * sched * mf * Math.max(0, Dm - Dg) : 0) + r * sched * ef * Math.max(0, De - Math.max(Dg, Dm));
+    const othersGen = 18.5, othersRest = 3.4;
+    const cap = s.coreCapTB;
+    const req = othersGen + othersRest + genGB / 1000 + restGB / 1000;
+    const f = req <= cap ? 1 : Math.max(0, (cap - othersRest - restGB / 1000) / (othersGen + genGB / 1000));
+    const resF = { native: s.stream === 'main' ? 1.6 : 0.2, '1080p': 1, '720p': 0.55, '480p': 0.3, '360p': 0.2, '240p': 0.12 }[s.res];
+    const camLoad = s.encoding ? Math.round({ h264: 4, h265: 7, av1: 12 }[s.codec] * resF) : 0;
+    const load = s.coreBaseLoad + camLoad;
+    return { n, det, kbps, sched, r, Dg, Dm, De, f, req, cap, camLoad, load };
+  }
+
+  validate(s, c) {
+    const out = {};
+    if (s.motionOn && c.Dm < c.Dg) out.motion = `Motion retention must be at least the General retention (${c.Dg} days)`;
+    const base = s.motionOn ? c.Dm : c.Dg, baseName = s.motionOn ? 'Motion' : 'General';
+    if ((s.intOn || s.extOn) && c.n('intDays') < base) out.int = `Events retention must be at least the ${baseName} retention (${base} days)`;
+    if (false) out.ext = `External events retention must be at least the ${baseName} retention (${base} days)`;
+    return out;
+  }
+
+  reductions(s) {
+    const b = this.eff(this.saved), n = (o, k) => parseInt(o[k]) || 0, out = [];
+    if (n(s, 'general') < n(b, 'general')) out.push({ name: 'General', days: n(s, 'general') });
+    const mFallback = n(s, 'general');
+    if (b.motionOn && (!s.motionOn || n(s, 'motion') < n(b, 'motion'))) out.push({ name: 'Motion', days: s.motionOn ? n(s, 'motion') : mFallback });
+    const eFallback = s.motionOn ? n(s, 'motion') : n(s, 'general');
+    if (b.intOn && (!s.intOn || n(s, 'intDays') < n(b, 'intDays'))) out.push({ name: 'Internal events', days: s.intOn ? n(s, 'intDays') : eFallback });
+    if (b.extOn && (!s.extOn || n(s, 'extDays') < n(b, 'extDays'))) out.push({ name: 'External events', days: s.extOn ? n(s, 'extDays') : eFallback });
+    return out;
+  }
+
+  commit() {
+    this.saved = { ...this.state, dialog: null };
+    this.setState({ dialog: null, toast: true });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: false }), 2500);
+  }
+  afterReduce() {
+    const c = this.calc(this.eff(this.state));
+    if (c.f < 1 || c.load > 80) this.setState({ dialog: 'save' });
+    else this.commit();
+  }
+  save() {
+    const s = this.eff(this.state), c = this.calc(s);
+    if (Object.keys(this.validate(s, c)).length) return;
+    if (this.reductions(s).length) return this.setState({ dialog: 'reduce' });
+    this.afterReduce();
+  }
+
+  eff(o) { return { ...o, intOn: o.eventsOn && o.intOn, extOn: o.eventsOn && o.extOn }; }
+
+  startResize(e) {
+    e.preventDefault();
+    const el = e.currentTarget.parentElement; if (!el) return;
+    const right = el.getBoundingClientRect().right, max = window.innerWidth - 120;
+    const move = (ev) => { el.style.width = Math.max(400, Math.min(max, right - ev.clientX)) + 'px'; };
+    const end = () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', end); document.body.style.cursor = ''; document.body.style.userSelect = ''; };
+    document.body.style.cursor = 'col-resize'; document.body.style.userSelect = 'none';
+    window.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+  }
+  renderVals() {
+    const raw = this.state, s = this.eff(raw), c = this.calc(s), err = this.validate(s, c), self = this;
+    const R = React.createElement, NS = window.LumanaDesignSystem_1b2e75 || {}, B = NS.Button;
+    const set = (k, fn) => (x) => this.setState({ [k]: fn ? fn(x) : x });
+    const ev = (e) => e.target.value;
+    const on = {
+      save: () => this.save(), noop: (e) => e && e.preventDefault && e.preventDefault(),
+      storage: set('storage'), schedule: set('schedule'), encoding: set('encoding'), codec: set('codec'), res: set('res'),
+      bitrate: set('bitrate', ev), general: set('general'), motion: (x) => this.setState(x === 'none' ? { motionOn: false } : { motionOn: true, motion: x }),
+      events: (x) => this.setState(x === 'none' ? { eventsOn: false } : { eventsOn: true, intDays: x, extDays: x }),
+      threshold: set('threshold', ev), intOn: set('intOn'), intDays: (e) => this.setState({ intDays: e.target.value, extDays: e.target.value }), extOn: set('extOn'),
+      hasSub: (x) => this.setState((st) => {
+        if (x) return { hasSub: true };
+        const n = { hasSub: false, stream: 'main' };
+        Object.assign(n, { newCam: true, smartEmpty: true, encoding: true, profile: REC.id, codec: REC.codec, res: REC.res, bitrate: String(REC.bitrate) });
+        return n;
+      }),
+      pre: set('pre', ev), post: set('post', ev), smart: set('smart'), backup: set('backup'), bkRet: set('bkRet'), bkStorage: set('bkStorage'), bkSchedule: set('bkSchedule'), bkAlerts: set('bkAlerts'),
+      resetEnc: () => this.setState({ codec: 'h265', res: 'native', bitrate: String(DETECTED[s.stream].kbps) }),
+      tipOn: () => this.setState({ tip: true }), tipOff: () => this.setState({ tip: false }),
+      closeDlg: () => this.setState({ dialog: null }),
+    };
+    const OK = 'var(--color-text-success-default)', WARN = 'var(--color-icon-warning)', BAD = 'var(--color-text-alert-default)';
+    const est = (target, estd) => {
+      const met = estd >= target;
+      return { met, warn: !met, est: estd, color: met ? OK : WARN, icon: met ? 'ui-icon-checkmark' : 'ui-icon-warning',
+        text: met ? `Estimated ${estd} days · target met` : `Estimated ${estd} days · below target` };
+    };
+    const gEst = Math.floor(c.Dg * c.f);
+    const eg = est(c.Dg, gEst), em = est(c.Dm, c.Dm), ei = est(c.n('intDays'), c.n('intDays')), ee = est(c.n('extDays'), c.n('extDays'));
+
+    const max = Math.max(c.Dg, c.Dm, c.De, 1);
+    const pct = (d) => (Math.min(d, max) / max * 100).toFixed(2) + '%';
+    const bands = [{ label: 'General', days: c.Dg, w: pct(c.Dg), top: '0px', h: '54px', c: 'var(--color-background-neutral-default-200700)' }];
+    if (s.motionOn) bands.push({ label: 'Motion', days: c.Dm, w: pct(c.Dm), top: '8px', h: '38px', c: 'var(--color-background-accent-primary-subtle)' });
+    const both = s.intOn && s.extOn;
+    if (s.intOn) bands.push({ label: 'Internal events', days: c.n('intDays'), w: pct(c.n('intDays')), top: '16px', h: both ? '11px' : '22px', c: 'var(--color-background-accent-primary-default)' });
+    if (s.extOn) bands.push({ label: 'External events', days: c.n('extDays'), w: pct(c.n('extDays')), top: both ? '27px' : '16px', h: both ? '11px' : '22px', c: 'var(--color-icon-primary-bold)' });
+    const tickDays = [...new Set(bands.map((b) => b.days))].filter((d) => d > 0).sort((a, b) => a - b);
+    const ticks = tickDays.filter((d, i) => i === tickDays.length - 1 || (tickDays[i + 1] - d) / max > 0.08).map((d) => ({ x: pct(d), label: `${d} days` }));
+
+    const row = (name, on_, target, e) => on_
+      ? { name, target: `${target} d`, est: `${e.est} d`, color: e.color, icon: e.icon }
+      : { name, target: '—', est: 'Off', color: 'var(--color-text-subtlest)', icon: '' };
+    const tierRows = [row('General', true, c.Dg, eg), row('Motion', s.motionOn, c.Dm, em), row('Events', s.intOn || s.extOn, c.n('intDays'), ei)];
+    const cut = c.f < 1;
+    const pctCut = Math.floor(c.f * 100);
+    const smartOn = s.smart && s.storage;
+    const reductions = this.reductions(s);
+
+    const footerReduce = B ? R(React.Fragment, null,
+      R(B, { key: 'c', text: 'Cancel', type: 'default', onClick: on.closeDlg }),
+      R(B, { key: 'r', text: 'Reduce retention', type: 'danger', onClick: () => this.afterReduce() })) : null;
+    const footerSave = B ? R(React.Fragment, null,
+      R('span', { key: 'h', style: { marginRight: 'auto', alignSelf: 'center', fontSize: 12, lineHeight: '16px', color: 'var(--color-text-subtle)', maxWidth: 220 } }, 'Lower bitrate, use sub stream, or shorten General retention'),
+      R(B, { key: 'a', text: 'Adjust settings', type: 'default', onClick: on.closeDlg }),
+      R(B, { key: 's', text: 'Save anyway', type: 'primary', onClick: () => this.commit() })) : null;
+
+    return {
+      s, raw, on, footerReduce, footerSave, ...this.profileVals(), startResize: (e) => this.startResize(e),
+      bk: {
+        profileOptions: PROFILES.map((p) => ({ value: String(p.id), label: p.name })),
+        items: (() => {
+          const only = raw.bkStorage !== raw.bkAlerts;
+          const mk = (k, label, profile, schKey, profKey) => {
+            const on = !!raw[k], locked = on && only;
+            return { label, on, locked, op: locked ? 0.5 : 1, pe: locked ? 'none' : 'auto', profile, schedule: raw[schKey],
+              toggle: (x) => { if (!x && locked) return; this.setState({ [k]: x }); },
+              setProfile: (x) => this.setState({ [profKey]: x }), setSchedule: (x) => this.setState({ [schKey]: x }) };
+          };
+          const storageDefault = String(s.encoding && raw.profile ? raw.profile : 2);
+          return [
+            mk('bkStorage', 'Storage', raw.bkStorageProfile ?? storageDefault, 'bkSchedule', 'bkStorageProfile'),
+            mk('bkAlerts', 'Alerts', raw.bkAlertsProfile, 'bkAlertsSchedule', 'bkAlertsProfile'),
+          ];
+        })(),
+        typeOpts: [{ v: 'cloud', label: 'Cloud' }, { v: 'external', label: 'External' }].map((t) => {
+          const a = raw.bkType === t.v;
+          return { label: t.label, pick: () => this.setState({ bkType: t.v }), bg: a ? 'var(--color-background-button-primary-default)' : 'transparent', c: a ? 'var(--color-primary-white)' : 'var(--color-text-default)' };
+        }),
+      },
+      generalOptions: ['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` })),
+      retentionOptions: [{ value: 'none', label: 'None' }, ...['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` }))],
+      crumbs: ['Devices', 'Warehouse 3', 'Dock 4 — East', 'Storage'],
+      navItems: [
+        { value: 'devices', label: 'Devices', icon: 'ui-icon-camera-sidebar' },
+        { value: 'search', label: 'Search', icon: 'ui-icon-search-sidebar' },
+        { value: 'alerts', label: 'Alerts', icon: 'ui-icon-notifications-sidebar' },
+        { value: 'dashboards', label: 'Dashboards', icon: 'ui-icon-dashboard-sidebar' },
+        { value: 'walls', label: 'Walls', icon: 'ui-icon-wall-sidebar' },
+        { value: 'archives', label: 'Archives', icon: 'ui-icon-archive-sidebar' },
+        { value: 'cases', label: 'Cases', icon: 'ui-icon-menu-folder-sidebar' },
+      ],
+      tabs: [['Details', 'ui-icon-info'], ['Live view', 'ui-icon-live', 'Camera Live View.dc.html'], ['Streams', 'ui-icon-stream'], ['Storage', 'ui-icon-storage', 'Camera Storage.dc.html'], ['Analytics', 'ui-icon-analytics'], ['PTZ', 'ui-icon-ptz'], ['Shortcuts', 'ui-icon-camera-shortcut'], ['Camera API', 'ui-icon-api']].map(([l, icon, href]) => {
+        const a = l === 'Storage';
+        return { label: l, icon, href: href || '#', ic: a ? 'var(--color-icon-selected)' : 'var(--icon-default-no-bg)', w: a ? 500 : 400, c: a ? 'var(--color-icon-selected)' : 'var(--color-text-default)', bg: a ? 'var(--color-background-accent-primary-subtlest)' : 'transparent' };
+      }),
+      scheduleOptions: [{ value: 'all', label: 'Monday–Sunday' }, { value: 'weekdays', label: 'Monday–Friday' }, { value: 'business', label: 'Business hours' }],
+      codecOptions: [{ value: 'h264', label: 'H.264' }, { value: 'h265', label: 'H.265' }, { value: 'av1', label: 'AV1' }],
+      resOptions: ['native', '1080p', '720p', '480p', '360p', '240p'].map((v) => ({ value: v, label: v === 'native' ? 'Native' : v })),
+      streams: [
+        { v: 'main', label: 'Main stream', desc: 'Full camera resolution. Uses more storage.' },
+        { v: 'sub', label: 'Sub stream', desc: 'Lower resolution. Uses less storage and bandwidth.' },
+      ].map((o) => {
+        const sel = s.stream === o.v;
+        const d = DETECTED[o.v];
+        const resLbl = { native: 'Native', '1080p': '1080p', '720p': '720p', '480p': '480p', '360p': '360p', '240p': '240p' }[s.res];
+        const codecLbl = { h264: 'H.264', h265: 'H.265', av1: 'AV1' }[s.codec];
+        const avail = o.v === 'main' || s.hasSub;
+        const attrs = [{ k: 'Codec', v: d.codec }, { k: 'Resolution', v: d.res }, { k: 'Avg. bitrate', v: `${d.kbps.toLocaleString()} kbps` }, { k: 'FPS', v: String(d.fps) }];
+        if (sel) this._encInfo = s.encoding ? `${codecLbl} · ${s.res === 'native' ? d.res : resLbl} · ${(parseInt(s.bitrate) || 0).toLocaleString()} kbps` : '';
+        return { ...o, sel, avail, missing: !avail, attrs, op: avail ? 1 : 0.32, cur: avail ? 'pointer' : 'default',
+          ring: sel ? 'var(--color-border-button-primary-default)' : 'var(--color-border-input-default)', fill: sel ? 'var(--color-background-selected-selector-active)' : 'transparent',
+          pick: () => { if (!avail) return; this.setState(raw.profile ? { stream: o.v } : { stream: o.v, bitrate: String(DETECTED[o.v].kbps) }); } };
+      }),
+      v: {
+        invalid: Object.keys(err).length > 0,
+        dim: s.storage ? 1 : 0.32, pe: s.storage ? 'auto' : 'none',
+        encOff: !s.encoding,
+        motionVal: s.motionOn ? String(s.motion) : 'none', eventsVal: raw.eventsOn ? String(s.intDays) : 'none',
+        motionSubDim: s.motionOn ? 1 : 0.5, motionSubPe: s.motionOn ? 'auto' : 'none',
+        eventsSubDim: raw.eventsOn ? 1 : 0.5, eventsSubPe: raw.eventsOn ? 'auto' : 'none',
+        get encInfo() { return self._encInfo || ''; },
+        detected: `${c.det.codec} · ${c.det.res} · ${c.det.kbps.toLocaleString()} kbps avg`,
+        eg, em, ei, ee,
+        errMotion: err.motion || '', errInt: err.int || '', errExt: err.ext || '',
+        bMotion: err.motion ? BAD : 'var(--color-border-input-default)',
+        bInt: err.int ? BAD : 'var(--color-border-input-default)',
+        bExt: err.ext ? BAD : 'var(--color-border-input-default)',
+        anyEvents: s.intOn || s.extOn, bothEvents: both,
+        showPrePost: s.smart,
+        bands, ticks,
+        smartStatus: s.smartEmpty ? 'No clips saved yet' : 'Oldest saved clip: Oct 2, 2026 (40 days ago)',
+        basis: s.newCam ? 'Estimated from defaults' : 'Last 7 days', basisTone: s.newCam ? 'warning' : 'neutral',
+        recGb: (c.r * c.sched).toFixed(1),
+        smartGb: smartOn ? (s.newCam ? '1.5 GB/day' : '1.8 GB/day') : 'Off',
+        tierRows,
+        capTB: c.cap, reqTB: c.req.toFixed(1),
+        reqW: Math.min(100, (c.req / c.cap) * 100).toFixed(1) + '%',
+        reqColor: cut ? WARN : 'var(--color-icon-primary-default)',
+        cut, pct: pctCut, othersBelow: OTHERS.length,
+        load: c.load, loadW: Math.min(100, c.load) + '%', camLoad: c.camLoad, baseLoad: c.coreBaseLoad,
+        loadColor: c.load > 80 ? WARN : 'var(--color-icon-primary-default)', highLoad: c.load > 80,
+        bufMb: ((c.n('pre') * c.kbps) / 8 / 1000).toFixed(1),
+        dlgReduce: s.dialog === 'reduce' && reductions.length > 0, dlgSave: s.dialog === 'save',
+        reductions,
+        unmet: eg.met ? [] : [{ name: 'General', target: `${c.Dg}`, est: gEst }],
+        others: OTHERS.map((o) => ({ name: o.name, from: o.days, to: Math.floor(o.days * c.f) })),
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
