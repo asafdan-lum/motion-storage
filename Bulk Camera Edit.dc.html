@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/colors.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/dark.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/typography.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/icons.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/tokens/base.css">
+<link rel="stylesheet" href="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/styles.css">
+<script src="_ds/lumana-lumix-cloud-design-system-git-1b2e75e8-6731-4899-a6b5-0c0f64d44f4b/_ds_bundle.js"></script>
+<style>html,body{height:100%;margin:0;background:#101828}a{color:#9bacf2;text-decoration:none}a:hover{color:#6575bf}input::placeholder{color:var(--color-text-subtlest)}</style>
+</helmet>
+<div class="dark-theme" style="display:flex;height:100vh;min-height:0;font-family:var(--font-sans);background:var(--color-elevation-surface-default);color:var(--color-text-default);font-size:14px;line-height:20px">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Sidebar" items="{{ navItems }}" value="devices" logo-src="assets/logo-mark-alt.svg" hint-size="65px,100%"></x-import>
+<main style="flex:1;display:flex;flex-direction:column;min-width:0;min-height:0">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.HeaderBar" breadcrumbs="{{ crumbs }}" hint-size="100%,49px">
+<div style="display:flex;flex-shrink:0;gap:2px;padding:2px;border-radius:4px;background:var(--color-background-neutral-subtle)">
+<a href="Camera Storage.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Camera storage</a>
+<a href="Camera Live View.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Live view</a>
+<a href="Bulk Camera Edit.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-default);background:var(--color-background-neutral-subtle-100700);box-shadow:var(--shadow-sm)">Bulk edit</a>
+<a href="Streaming Profiles.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Stream profiles</a>
+<a href="Core Status.dc.html" style="display:flex;align-items:center;flex-shrink:0;white-space:nowrap;height:28px;padding:0 12px;border-radius:4px;font-size:12px;font-weight:500;color:var(--color-text-subtle)" style-hover="color:var(--color-text-default)">Core status</a>
+</div>
+</x-import>
+<div style="flex:1;min-height:0;position:relative;overflow:hidden">
+
+<div data-screen-label="Devices list" style="position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:16px 24px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;width:320px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-subtlest)"><span class="ui-icon-search" style="font-size:16px;color:var(--icon-default-no-bg)"></span>Search by name, IP or MAC address</div>
+<div style="flex:1"></div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Review selected (3)" type="default" onClick="{{ openReview }}" hint-size="170px,40px"></x-import>
+</div>
+<div style="font-size:12px;color:var(--color-text-subtle)">6 locations, 62 devices</div>
+<div style="display:flex;flex-direction:column;border:1px solid var(--color-border-default);border-radius:4px;max-width:520px">
+<div style="display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-bottom:1px solid var(--color-border-default)"><span class="ui-icon-location" style="font-size:16px;color:var(--icon-default-no-bg)"></span>San Jose, California (Warehouse)</div>
+<sc-for list="{{ listCams }}" as="c" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:16px;height:52px;padding:0 16px;border-bottom:1px solid var(--color-border-default)">
+<div style="width:18px;height:18px;box-sizing:border-box;border-radius:3px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ c.sel }}" hint-placeholder-val="{{ false }}"><span class="ui-icon-checkmark" style="font-size:12px;color:var(--color-primary-white)"></span></sc-if></div>
+<div style="width:56px;height:36px;border-radius:4px;background:#000;display:flex;align-items:center;justify-content:center"><span class="ui-icon-camera" style="font-size:16px;color:rgba(255,255,255,.5)"></span></div>
+<span>{{ c.name }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{ reviewOpen }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;background:rgba(0,0,0,.55)"></div>
+<aside data-screen-label="Review selected cameras" style="position:absolute;z-index:1;top:0;right:0;bottom:0;left:420px;display:flex;flex-direction:column;background:var(--color-elevation-surface-default);border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-md)">
+<div title="Close" onClick="{{ closeReview }}" style="position:absolute;top:8px;left:-44px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--color-secondary-gray-600);color:var(--color-primary-white)" style-hover="opacity:.85"><span class="ui-icon-close" style="font-size:16px"></span></div>
+<div style="display:flex;align-items:center;flex-shrink:0;height:49px;padding:0 24px;border-bottom:1px solid var(--color-border-default);font-weight:500">Review selected cameras</div>
+<div style="display:flex;align-items:center;gap:16px;padding:16px 24px 0">
+<div style="flex:1;min-width:0">1 location, 1 core, 3 cameras</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Edit Live view" type="default" icon="ui-icon-edit" onClick="{{ openEdit }}" hint-size="140px,40px"></x-import>
+</div>
+<div style="display:flex;align-items:center;gap:4px;padding:8px 24px 0;border-bottom:1px solid var(--color-border-default);overflow-x:auto;overflow-y:hidden;scrollbar-width:none">
+<sc-for list="{{ reviewTabs }}" as="t" hint-placeholder-count="8">
+<div style="display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;white-space:nowrap;cursor:pointer;color:{{ t.c }};box-shadow:{{ t.line }}"><span class="{{ t.icon }}" style="font-size:16px"></span>{{ t.label }}</div>
+</sc-for>
+</div>
+<div style="flex:1;min-height:0;overflow:auto">
+<div style="display:flex;min-width:max-content;font-size:14px">
+<div style="position:sticky;left:0;z-index:2;width:200px;flex-shrink:0;background:var(--color-elevation-surface-default);border-right:1px solid var(--color-border-default)">
+<div style="display:flex;align-items:center;height:64px;padding:0 16px;box-sizing:border-box;background:var(--color-elevation-surface-subtle);border-bottom:1px solid var(--color-border-default);font-size:12px;font-weight:500;color:var(--color-text-subtle)">Camera</div>
+<sc-for list="{{ cams }}" as="c" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;box-sizing:border-box;border-bottom:1px solid var(--color-border-default)">
+<div style="width:56px;height:36px;border-radius:4px;background:#000;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span class="ui-icon-camera" style="font-size:16px;color:rgba(255,255,255,.5)"></span></div>
+<span style="white-space:nowrap">{{ c.name }}</span>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+<div style="flex-shrink:0;border-right:1px solid var(--color-border-default)">
+<div style="background:var(--color-elevation-surface-subtle);border-bottom:1px solid var(--color-border-default)">
+<div style="display:flex;align-items:center;height:32px;padding:0 16px;font-size:12px;font-weight:600">{{ g.label }}</div>
+<div style="display:flex;height:32px">
+<sc-for list="{{ g.cols }}" as="col" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;width:104px;padding:0 16px;box-sizing:border-box;font-size:12px;font-weight:500;color:var(--color-text-subtle);white-space:nowrap">{{ col }}</div>
+</sc-for>
+</div>
+</div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+<div style="display:flex;height:56px;border-bottom:1px solid var(--color-border-default);background:{{ r.bg }};transition:background .6s">
+<sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;width:104px;padding:0 16px;box-sizing:border-box;white-space:nowrap">
+<sc-if value="{{ cell.chk }}" hint-placeholder-val="{{ false }}"><span class="ui-icon-checkmark" style="font-size:16px;color:var(--color-icon-success)"></span></sc-if>
+<sc-if value="{{ cell.txt }}" hint-placeholder-val="{{ true }}"><span style="color:{{ cell.c }}">{{ cell.v }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:flex-end;flex-shrink:0;padding:16px 24px;border-top:1px solid var(--color-border-default)">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Done" type="primary" onClick="{{ closeReview }}" hint-size="80px,40px"></x-import>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{ editOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.4)"></div>
+<aside data-screen-label="Edit Live view" style="position:absolute;z-index:6;top:0;right:0;bottom:0;left:min(580px, 30%);display:flex;flex-direction:column;background:var(--color-elevation-surface-default);border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-md)">
+<div title="Close" onClick="{{ closeEdit }}" style="position:absolute;top:8px;left:-44px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--color-secondary-gray-600);color:var(--color-primary-white)" style-hover="opacity:.85"><span class="ui-icon-close" style="font-size:16px"></span></div>
+<div style="display:flex;align-items:center;flex-shrink:0;height:49px;padding:0 24px;border-bottom:1px solid var(--color-border-default);font-weight:500">Edit Live view</div>
+<div style="flex:1;min-height:0;display:flex">
+<div style="flex:1;min-width:0;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:32px">
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="2">
+<section style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+<div style="font-size:16px;line-height:24px;font-weight:500">{{ sec.title }}</div>
+<div style="display:flex;gap:4px;margin-top:-8px;border-bottom:1px solid var(--color-border-default)">
+<sc-for list="{{ sec.qTabs }}" as="qt" hint-placeholder-count="3">
+<div onClick="{{ qt.pick }}" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 18px;cursor:pointer;font-weight:500;color:{{ qt.c }};box-shadow:{{ qt.line }};transition:color .3s">{{ qt.label }}<sc-if value="{{ qt.dirty }}" hint-placeholder-val="{{ false }}"><span style="width:6px;height:6px;border-radius:50%;background:var(--color-icon-selected)"></span></sc-if></div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<div onClick="{{ sec.encCb.toggle }}" style="width:18px;height:18px;min-width:18px;box-sizing:border-box;border-radius:3px;border:1.5px solid {{ sec.encCb.bd }};background:{{ sec.encCb.bg }};display:flex;align-items:center;justify-content:center;cursor:pointer"><sc-if value="{{ sec.encCb.on }}" hint-placeholder-val="{{ false }}"><span class="ui-icon-checkmark" style="font-size:12px;color:var(--color-primary-white)"></span></sc-if></div>
+<div style="display:flex;opacity:{{ sec.encOp }};pointer-events:{{ sec.encPe }}"><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ sec.enc }}" onChange="{{ sec.setEnc }}" hint-size="34px,24px"></x-import></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<div style="font-weight:500">Encoding</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">When off, the camera stream is relayed as-is</div>
+</div>
+</div>
+<div style="display:flex">
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="{{ sec.resetLabel }}" type="default" onClick="{{ sec.reset }}" hint-size="170px,36px"></x-import>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:12px">
+<div onClick="{{ sec.profCb.toggle }}" style="width:18px;height:18px;min-width:18px;box-sizing:border-box;border-radius:3px;border:1.5px solid {{ sec.profCb.bd }};background:{{ sec.profCb.bg }};display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ sec.profCbOp }};pointer-events:{{ sec.profCbPe }}"><sc-if value="{{ sec.profCb.on }}" hint-placeholder-val="{{ false }}"><span class="ui-icon-checkmark" style="font-size:12px;color:var(--color-primary-white)"></span></sc-if></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div>Stream profile</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Choose a profile from the organization database</div>
+</div>
+<div ref="{{ sec.ref }}" style="position:relative;width:360px;min-width:0;max-width:100%;opacity:{{ sec.profOp }};pointer-events:{{ sec.profPe }}">
+<div onClick="{{ sec.toggle }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 16px;box-sizing:border-box;border:1px solid {{ sec.border }};border-radius:4px;background:var(--color-background-input-default);cursor:pointer">
+<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ sec.label }}</span>
+<span class="ui-icon-expand-arrow" style="font-size:12px;color:var(--icon-default-no-bg);transform:{{ sec.chev }}"></span>
+</div>
+<sc-if value="{{ sec.open }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:44px;right:0;width:max-content;min-width:100%;max-width:calc(100vw - 48px);z-index:20;display:flex;flex-direction:column;padding:8px 0;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-elevation-surface-subtle);box-shadow:var(--shadow-md)">
+<div style="padding:0 8px 8px">
+<input value="{{ q }}" onChange="{{ search }}" placeholder="Search stream profiles..." style="width:100%;height:36px;padding:0 12px;box-sizing:border-box;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-elevation-surface-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+</div>
+<sc-if value="{{ sec.cbrOnly }}" hint-placeholder-val="{{ false }}"><div style="padding:0 16px 8px;font-size:12px;line-height:16px;color:var(--color-text-subtle)">Local live view supports CBR profiles only</div></sc-if>
+<div style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column">
+<sc-for list="{{ sec.items }}" as="o" hint-placeholder-count="4">
+<div onClick="{{ o.pick }}" style="display:flex;flex-direction:column;padding:8px 16px;cursor:pointer;background:{{ o.bg }}" style-hover="background:var(--color-background-neutral-subtle-100700)">
+<span style="font-size:14px;line-height:20px;color:{{ o.c }}">{{ o.name }}</span>
+<span style="font-size:12px;line-height:16px;color:var(--color-text-subtle);white-space:nowrap">{{ o.meta }}</span>
+</div>
+</sc-for>
+<sc-if value="{{ sec.none }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 16px;font-size:12px;color:var(--color-text-subtle)">Try a different name.</div></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ sec.hasSel }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px 24px;padding-inline-start:30px;opacity:{{ sec.profOp }}">
+<sc-for list="{{ sec.attrs }}" as="a" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ a.k }}</span>
+<span style="font-size:14px;line-height:20px;font-weight:500;white-space:nowrap">{{ a.v }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-for>
+</div>
+<div style="width:280px;flex-shrink:0;border-left:1px solid var(--color-border-default);padding:24px;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:8px">
+<div style="flex:1;font-size:12px;font-weight:500">Apply to ({{ applyCount }} of 3)</div>
+<a onClick="{{ toggleAll }}" style="font-size:12px;cursor:pointer">{{ toggleAllLabel }}</a>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-subtle)"><span class="ui-icon-location" style="font-size:14px;color:var(--icon-default-no-bg)"></span>San Jose, California (Warehouse)</div>
+<sc-for list="{{ applyList }}" as="a" hint-placeholder-count="3">
+<div onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+<div style="width:18px;height:18px;min-width:18px;box-sizing:border-box;border-radius:3px;border:1.5px solid {{ a.bd }};background:{{ a.bg }};display:flex;align-items:center;justify-content:center"><sc-if value="{{ a.on }}" hint-placeholder-val="{{ true }}"><span class="ui-icon-checkmark" style="font-size:12px;color:var(--color-primary-white)"></span></sc-if></div>
+<span>{{ a.name }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;padding:16px 24px;border-top:1px solid var(--color-border-default)">
+<sc-if value="{{ noFields }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--color-border-selected-default);border-radius:4px;font-size:14px"><span class="ui-icon-info" style="font-size:16px;color:var(--color-icon-selected)"></span>Check fields to update.</div>
+</sc-if>
+<div style="flex:1"></div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="Cancel" type="default" onClick="{{ closeEdit }}" hint-size="80px,40px"></x-import>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Button" text="{{ applyLabel }}" type="primary" disabled="{{ cantApply }}" onClick="{{ apply }}" hint-size="150px,40px"></x-import>
+</div>
+</aside>
+</sc-if>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PROFILES = [
+  { id: 11, name: 'Remote HQ default', type: 'vbr', codec: 'h264', res: '1080p', minBitrate: 1000, maxBitrate: 3000, fps: '' },
+  { id: 12, name: 'Remote MQ default', type: 'vbr', codec: 'h264', res: '720p', minBitrate: 350, maxBitrate: 1000, fps: '' },
+  { id: 13, name: 'Remote SQ default', type: 'vbr', codec: 'h264', res: '240p', minBitrate: 10, maxBitrate: 200, fps: '' },
+  { id: 14, name: 'Local HQ default', type: 'cbr', codec: 'h264', res: '1080p', bitrate: 3000, fps: '' },
+  { id: 15, name: 'Local MQ default', type: 'cbr', codec: 'h264', res: '720p', bitrate: 1000, fps: '' },
+  { id: 8, name: 'Recommended storage profile', type: 'cbr', codec: 'h265', res: '720p', bitrate: 700, fps: 25 },
+  { id: 4, name: 'Remote site', type: 'vbr', codec: 'h264', res: '480p', minBitrate: 256, maxBitrate: 768, fps: 10 },
+  { id: 5, name: 'Mobile', type: 'vbr', codec: 'h264', res: '360p', minBitrate: 192, maxBitrate: 512, fps: 10 },
+  { id: 6, name: 'Archive efficient', type: 'cbr', codec: 'av1', res: '1080p', bitrate: 1536, fps: 15 },
+];
+const CODEC = { h264: 'H.264', h265: 'H.265', av1: 'AV1' };
+const resL = (r) => (r === 'native' ? 'Native' : r);
+const kbps = (p) => (p.type === 'vbr' ? `${p.minBitrate.toLocaleString()}–${p.maxBitrate.toLocaleString()} kbps` : `${p.bitrate.toLocaleString()} kbps`);
+const mbps = (v) => String(+(v / 1000).toFixed(2));
+const fpsL = (p) => (p.fps === '' || p.fps == null ? '—' : String(p.fps));
+const SECTIONS = [{ id: 'remote', title: 'Remote live view', short: 'Remote', qs: ['HQ', 'MQ', 'SQ'] }, { id: 'local', title: 'Local live view', short: 'Local', qs: ['HQ', 'MQ'] }];
+const DEF = { 'remote-HQ': 11, 'remote-MQ': 12, 'remote-SQ': 13, 'local-HQ': 14, 'local-MQ': 15 };
+const KEYS = Object.keys(DEF);
+const on = (p) => ({ enc: true, profile: p }), off = { enc: false, profile: null };
+const CAMS = [
+  { id: 'n3', name: 'North 3', cfg: { 'remote-HQ': off, 'remote-MQ': on(12), 'remote-SQ': on(13), 'local-HQ': on(14), 'local-MQ': off } },
+  { id: 'ng', name: 'North Gate', cfg: { 'remote-HQ': on(11), 'remote-MQ': on(12), 'remote-SQ': on(13), 'local-HQ': on(14), 'local-MQ': on(15) } },
+  { id: 'n2', name: 'North 2', cfg: { 'remote-HQ': off, 'remote-MQ': on(4), 'remote-SQ': on(13), 'local-HQ': off, 'local-MQ': off } },
+];
+const blankForm = () => Object.fromEntries(KEYS.map((k) => [k, { encCb: false, enc: true, profCb: false, profile: DEF[k] }]));
+const cb = (v, toggle) => ({ on: v, toggle, bd: v ? 'var(--color-background-button-primary-default)' : 'var(--color-border-input-default)', bg: v ? 'var(--color-background-button-primary-default)' : 'transparent' });
+
+class Component extends DCLogic {
+  state = { cams: CAMS, reviewOpen: true, editOpen: false, form: blankForm(), tab: { remote: 'HQ', local: 'HQ' }, sel: { n3: true, ng: true, n2: true }, open: null, q: '', flash: null };
+  refs = { remote: React.createRef(), local: React.createRef() };
+  componentDidMount() {
+    this.onDoc = (e) => { const o = this.state.open; if (o && this.refs[o].current && !this.refs[o].current.contains(e.target)) this.setState({ open: null }); };
+    this.onKey = (e) => { if (e.key === 'Escape') this.setState((s) => (s.open ? { open: null } : { editOpen: false })); };
+    document.addEventListener('mousedown', this.onDoc); window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { document.removeEventListener('mousedown', this.onDoc); window.removeEventListener('keydown', this.onKey); clearTimeout(this.t); }
+  setF(key, patch) { this.setState((s) => ({ form: { ...s.form, [key]: { ...s.form[key], ...patch } } })); }
+  apply() {
+    const { form, sel } = this.state;
+    const cams = this.state.cams.map((c) => {
+      if (!sel[c.id]) return c;
+      const cfg = { ...c.cfg };
+      KEYS.forEach((k) => {
+        const f = form[k], cur = { ...cfg[k] };
+        if (f.encCb) cur.enc = f.enc;
+        if (f.profCb && cur.enc) cur.profile = f.profile;
+        if (cur.enc && !cur.profile) cur.profile = DEF[k];
+        cfg[k] = cur;
+      });
+      return { ...c, cfg };
+    });
+    this.setState({ cams, editOpen: false, form: blankForm(), flash: sel });
+    clearTimeout(this.t); this.t = setTimeout(() => this.setState({ flash: null }), 1200);
+  }
+  renderVals() {
+    const st = this.state;
+    const P = (id) => PROFILES.find((p) => p.id === id);
+    const groups = [];
+    SECTIONS.forEach((sec) => sec.qs.forEach((q) => {
+      const key = `${sec.id}-${q}`, remote = sec.id === 'remote';
+      groups.push({
+        label: `${sec.short}, ${q}`,
+        cols: remote ? ['Encoding', 'Codec', 'Resolution', 'Max (Mbps)', 'Min (Mbps)', 'FPS'] : ['Encoding', 'Codec', 'Resolution', 'Bitrate (Mbps)', 'FPS'],
+        rows: st.cams.map((c) => {
+          const cf = c.cfg[key], p = cf.enc && P(cf.profile);
+          const T = (v, dim) => ({ chk: false, txt: true, v, c: dim ? 'var(--color-text-subtle)' : 'var(--color-text-default)' });
+          const vals = !p ? (remote ? ['N/A', 'N/A', 'N/A', 'N/A', 'N/A'] : ['N/A', 'N/A', 'N/A', 'N/A'])
+            : remote ? [CODEC[p.codec], resL(p.res), mbps(p.type === 'vbr' ? p.maxBitrate : p.bitrate), mbps(p.type === 'vbr' ? p.minBitrate : p.bitrate), fpsL(p)]
+            : [CODEC[p.codec], resL(p.res), mbps(p.bitrate), fpsL(p)];
+          return { bg: st.flash && st.flash[c.id] ? 'var(--color-background-accent-primary-subtlest)' : 'transparent',
+            cells: [cf.enc ? { chk: true, txt: false } : T('—', true), ...vals.map((v) => T(v, v === 'N/A' || v === '—'))] };
+        }),
+      });
+    }));
+    const items = PROFILES.filter((p) => p.name.toLowerCase().includes(st.q.trim().toLowerCase()));
+    const meta = (p) => `${p.type.toUpperCase()} · ${CODEC[p.codec]} · ${resL(p.res)} · ${kbps(p)} · ${fpsL(p)} fps`;
+    const anyField = KEYS.some((k) => st.form[k].encCb || st.form[k].profCb);
+    const count = Object.values(st.sel).filter(Boolean).length;
+    return {
+      navItems: [
+        { value: 'devices', label: 'Devices', icon: 'ui-icon-camera-sidebar' },
+        { value: 'search', label: 'Search', icon: 'ui-icon-search-sidebar' },
+        { value: 'alerts', label: 'Alerts', icon: 'ui-icon-notifications-sidebar' },
+        { value: 'dashboards', label: 'Dashboards', icon: 'ui-icon-dashboard-sidebar' },
+        { value: 'walls', label: 'Walls', icon: 'ui-icon-wall-sidebar' },
+        { value: 'archives', label: 'Archives', icon: 'ui-icon-archive-sidebar' },
+        { value: 'cases', label: 'Cases', icon: 'ui-icon-menu-folder-sidebar' },
+      ],
+      crumbs: ['Devices', 'Devices list'],
+      listCams: ['Street', 'North 3', 'North Gate', 'North 2', 'North 1', 'Rear South'].map((n) => { const s = ['North 3', 'North Gate', 'North 2'].includes(n); return { name: n, sel: s, ...cb(s) }; }),
+      reviewOpen: st.reviewOpen, openReview: () => this.setState({ reviewOpen: true }), closeReview: () => this.setState({ reviewOpen: false, editOpen: false }),
+      reviewTabs: [['Health monitoring', 'ui-icon-monitoring'], ['Details', 'ui-icon-info'], ['Live view', 'ui-icon-live'], ['Streams', 'ui-icon-stream'], ['Storage', 'ui-icon-storage'], ['Analytics', 'ui-icon-analytics'], ['Camera API', 'ui-icon-api']].map(([label, icon]) => {
+        const a = label === 'Live view';
+        return { label, icon, c: a ? 'var(--color-icon-selected)' : 'var(--color-text-default)', line: a ? 'inset 0 -3px 0 var(--color-border-selected-default)' : 'none' };
+      }),
+      cams: st.cams, groups,
+      editOpen: st.editOpen, openEdit: () => this.setState({ editOpen: true, form: blankForm() }), closeEdit: () => this.setState({ editOpen: false, open: null }),
+      q: st.q, search: (e) => this.setState({ q: e.target.value }),
+      sections: SECTIONS.map((sec) => {
+        const qv = st.tab[sec.id], key = `${sec.id}-${qv}`, f = st.form[key];
+        const encEffective = f.encCb ? f.enc : true;
+        const profAvail = encEffective, profOn = f.profCb && profAvail;
+        const sel = P(f.profile), open = st.open === sec.id, cbrOnly = sec.id === 'local';
+        const list = cbrOnly ? items.filter((p) => p.type === 'cbr') : items;
+        return {
+          title: sec.title,
+          qTabs: sec.qs.map((q) => { const fk = st.form[`${sec.id}-${q}`]; return { label: q, dirty: fk.encCb || fk.profCb,
+            pick: () => this.setState((s) => ({ tab: { ...s.tab, [sec.id]: q }, open: null })),
+            c: q === qv ? 'var(--color-icon-primary-default)' : 'var(--color-text-default)', line: q === qv ? 'inset 0 -3px 0 var(--color-border-selected-default)' : 'none' }; }),
+          encCb: cb(f.encCb, () => this.setF(key, { encCb: !f.encCb })),
+          enc: f.enc, setEnc: (v) => this.setF(key, { enc: typeof v === 'boolean' ? v : !f.enc }),
+          encOp: f.encCb ? 1 : 0.5, encPe: f.encCb ? 'auto' : 'none',
+          resetLabel: `Reset ${qv} to defaults`, reset: () => this.setF(key, { encCb: true, enc: true, profCb: true, profile: DEF[key] }),
+          profCb: cb(profOn, () => this.setF(key, { profCb: !f.profCb })), profCbOp: profAvail ? 1 : 0.5, profCbPe: profAvail ? 'auto' : 'none',
+          profOp: profOn ? 1 : 0.5, profPe: profOn ? 'auto' : 'none',
+          ref: this.refs[sec.id], open, label: sel ? sel.name : 'Select stream profile',
+          border: open ? 'var(--color-border-input-pressed)' : 'var(--color-border-input-default)', chev: open ? 'rotate(180deg)' : 'none',
+          toggle: () => this.setState((s) => ({ open: s.open === sec.id ? null : sec.id, q: '' })),
+          cbrOnly, none: list.length === 0,
+          items: list.map((p) => ({ name: p.name, meta: meta(p), pick: () => { this.setF(key, { profile: p.id }); this.setState({ open: null, q: '' }); },
+            bg: p.id === f.profile ? 'var(--color-background-neutral-subtle-100700)' : 'transparent', c: p.id === f.profile ? 'var(--color-icon-selected)' : 'var(--color-text-default)' })),
+          hasSel: !!sel,
+          attrs: sel ? [{ k: 'Type', v: sel.type.toUpperCase() }, { k: 'Codec', v: CODEC[sel.codec] }, { k: 'Resolution', v: resL(sel.res) },
+            { k: sel.type === 'vbr' ? 'Bitrate range' : 'Bitrate', v: kbps(sel) }, { k: 'FPS', v: fpsL(sel) }] : [],
+        };
+      }),
+      applyCount: count, toggleAllLabel: count ? 'Deselect all' : 'Select all',
+      toggleAll: () => this.setState({ sel: Object.fromEntries(st.cams.map((c) => [c.id, !count])) }),
+      applyList: st.cams.map((c) => ({ name: c.name, ...cb(!!st.sel[c.id], null), toggle: () => this.setState((s) => ({ sel: { ...s.sel, [c.id]: !s.sel[c.id] } })) })),
+      noFields: !anyField, cantApply: !anyField || !count,
+      applyLabel: `Apply to ${count} camera${count === 1 ? '' : 's'}`, apply: () => this.apply(),
+    };
+  }
+}
+</script>
+</body>
+</html>
