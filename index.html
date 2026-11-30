@@ -140,109 +140,105 @@
 
 <div style="height:1px;background:var(--color-border-default)"></div>
 
-<section data-screen-label="Retention" style="display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:4px">
-<h4 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Retention</h4>
-<div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Videos might be erased earlier if storage space is limited</div>
-</div>
-
-<div style="display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+<section data-screen-label="Video storage" style="display:flex;flex-direction:column;gap:20px">
+<h4 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Video storage</h4>
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-<div style="font-size:14px;font-weight:600">General</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">All recorded footage within the storage schedule</div>
+<div style="font-size:14px;font-weight:500">Storage type</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">{{ v.typeDesc }}</div>
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.storageType }}" options="{{ storageTypeOptions }}" onChange="{{ on.storageType }}" style="width:200px;min-width:0;max-width:100%" hint-size="200px,40px"></x-import>
+</div>
+<sc-if value="{{ v.isAlwaysType }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:500">Max video retention</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">Videos might be erased earlier if storage space is limited</div>
 <sc-if value="{{ v.eg.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.eg.color }}"><span class="{{ v.eg.icon }}" style="font-size:14px"></span>{{ v.eg.text }}</div></sc-if>
 </div>
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.general }}" options="{{ generalOptions }}" onChange="{{ on.general }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.maxRet }}" options="{{ maxRetOptions }}" onChange="{{ on.maxRet }}" style="width:200px;min-width:0;max-width:100%" hint-size="200px,40px"></x-import>
 </div>
-</div>
-<div style="display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+</sc-if>
+<sc-if value="{{ v.isMotionType }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-<div style="font-size:14px;font-weight:600">Motion</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage with motion after General footage is deleted</div>
+<div style="font-size:14px;font-weight:500">Full video</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">Every recorded minute is kept until this age</div>
+<sc-if value="{{ v.eg.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.eg.color }}"><span class="{{ v.eg.icon }}" style="font-size:14px"></span>{{ v.eg.text }}</div></sc-if>
+</div>
+<div style="position:relative;width:200px;max-width:100%;flex-shrink:0">
+<input type="number" min="0" value="{{ raw.general }}" onChange="{{ on.general }}" style="width:100%;height:40px;padding:8px 56px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">Days</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:500">Motion based</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">Then only footage around motion, alerts and events is kept, until this age</div>
 <sc-if value="{{ v.em.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.em.color }}"><span class="{{ v.em.icon }}" style="font-size:14px"></span>{{ v.em.text }}</div></sc-if>
 <sc-if value="{{ v.errMotion }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-alert-default)"><span class="ui-icon-warning" style="font-size:14px"></span>{{ v.errMotion }}</div></sc-if>
 </div>
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ v.motionVal }}" options="{{ retentionOptions }}" onChange="{{ on.motion }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+<div style="position:relative;width:200px;max-width:100%;flex-shrink:0">
+<input type="number" min="0" value="{{ raw.motion }}" onChange="{{ on.motion }}" style="width:100%;height:40px;padding:8px 56px 8px 16px;border:1px solid {{ v.bMotion }};border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">Days</span>
 </div>
-<div style="display:flex;gap:16px;padding-inline-start:16px;opacity:{{ v.motionSubDim }};pointer-events:{{ v.motionSubPe }}">
-<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:16px">
+</div>
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-<div>Motion threshold</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:260px">Footage is kept when motion in a part of the frame is above this level. Lower keeps more</div>
+<div style="font-size:14px;font-weight:500">Motion threshold</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">Footage is kept when motion in a part of the frame is above this level. Lower keeps more</div>
 </div>
-<div style="position:relative;width:160px;flex-shrink:0">
-<input type="number" min="1" max="100" value="{{ s.threshold }}" onChange="{{ on.threshold }}" style="width:100%;height:40px;padding:8px 42px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<div style="position:relative;width:200px;max-width:100%;flex-shrink:0">
+<input type="number" min="0" value="{{ s.threshold }}" onChange="{{ on.threshold }}" style="width:100%;height:40px;padding:8px 56px 8px 16px;border:1px solid var(--color-border-input-default);border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
 <span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">%</span>
 </div>
 </div>
-</div>
-</div>
-</div>
-<div style="display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:8px;min-height:40px">
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-<div style="font-size:14px;font-weight:600">Events</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage with events after Motion footage is deleted</div>
+<div style="font-size:14px;font-weight:500">Events only</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle);max-width:240px">Then only footage around alerts and events is kept, until this age. Empty: off</div>
 <sc-if value="{{ v.ei.warn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:{{ v.ei.color }}"><span class="{{ v.ei.icon }}" style="font-size:14px"></span>{{ v.ei.text }}</div></sc-if>
 <sc-if value="{{ v.errInt }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--color-text-alert-default)"><span class="ui-icon-warning" style="font-size:14px"></span>{{ v.errInt }}</div></sc-if>
 </div>
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ v.eventsVal }}" options="{{ retentionOptions }}" onChange="{{ on.events }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
+<div style="position:relative;width:200px;max-width:100%;flex-shrink:0">
+<input type="number" min="0" value="{{ raw.intDays }}" onChange="{{ on.intDays }}" style="width:100%;height:40px;padding:8px 56px 8px 16px;border:1px solid {{ v.bInt }};border-radius:4px;background:var(--color-background-input-default);color:var(--color-text-default);font:inherit;font-size:14px;outline:none;box-sizing:border-box" style-focus="box-shadow:inset 0 0 0 2px var(--color-border-input-pressed)">
+<span style="position:absolute;right:14px;top:10px;color:var(--color-text-subtle);pointer-events:none">Days</span>
 </div>
-<div style="display:flex;gap:16px;padding-inline-start:16px;opacity:{{ v.eventsSubDim }};pointer-events:{{ v.eventsSubPe }}">
-<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;align-items:center;gap:8px">
+</div>
+<div style="display:flex;align-items:flex-start;gap:8px">
 <x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ raw.intOn }}" onChange="{{ on.intOn }}" hint-size="34px,24px"></x-import>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div>Internal events</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Triggered by Lumana cameras</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:14px;font-weight:500">Internal events</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage around analytics alerts raised on the camera</div>
 </div>
 </div>
-<div style="display:flex;align-items:center;gap:8px">
+<div style="display:flex;align-items:flex-start;gap:8px">
 <x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ raw.extOn }}" onChange="{{ on.extOn }}" hint-size="34px,24px"></x-import>
-<div style="display:flex;flex-direction:column;gap:4px">
-<div>External events</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Triggered through integrations</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:14px;font-weight:500">External events</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Keep footage around events sent from other systems, such as ATM transactions</div>
 </div>
 </div>
-</div>
-</div>
-</div>
-
-
-<div style="display:flex;align-items:center;gap:16px">
+</sc-if>
+<div style="display:flex;align-items:center;gap:16px;min-height:40px">
 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
-<div>Storage schedule</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Applies to General, Motion and Events recording.</div>
-</div>
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.schedule }}" options="{{ scheduleOptions }}" onChange="{{ on.schedule }}" style="width:160px;min-width:160px" hint-size="160px,40px"></x-import>
-</div>
+<div style="font-size:14px;font-weight:500">Storage schedule</div>
 
+</div>
+<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ s.schedule }}" options="{{ scheduleOptions }}" onChange="{{ on.schedule }}" style="width:200px;min-width:0;max-width:100%" hint-size="200px,40px"></x-import>
+</div>
 </section>
 
 <div style="height:1px;background:var(--color-border-default)"></div>
 
 <section data-screen-label="Smart storage" style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;gap:8px">
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.smart }}" onChange="{{ on.smart }}" hint-size="34px,24px"></x-import>
+<div style="display:flex;opacity:{{ v.smartOp }};pointer-events:{{ v.smartPe }}"><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ s.smart }}" onChange="{{ on.smart }}" hint-size="34px,24px"></x-import></div>
 <div style="display:flex;flex-direction:column;gap:4px">
 <div style="font-size:14px;font-weight:600">Smart storage</div>
-<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">Save alert videos in high resolution from the main stream, regardless of the recording stream settings above.</div>
+<div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ v.smartDesc }}</div>
 </div>
 </div>
-<sc-if value="{{ s.smart }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;gap:16px;padding-inline-start:42px">
-<div style="width:1px;align-self:stretch;background:var(--color-border-default)"></div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-default)"><span class="ui-icon-storage" style="font-size:16px;color:var(--color-icon-default)"></span>{{ v.smartStatus }}</div>
-<div style="display:flex;gap:8px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Retention is not guaranteed – smart storage clips are deleted when space is needed.</div>
-</div>
-</div>
-</sc-if>
 <sc-if value="{{ v.showPrePost }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;gap:16px">
@@ -295,17 +291,20 @@
 <div style="display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;gap:8px">
 <div style="display:flex;opacity:{{ it.op }};pointer-events:{{ it.pe }}"><x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Toggle" value="{{ it.on }}" onChange="{{ it.toggle }}" hint-size="34px,24px"></x-import></div>
-<div style="display:flex;flex-direction:column;gap:2px">
-<div style="font-weight:500">{{ it.label }}</div>
-<sc-if value="{{ it.locked }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">At least one video type must be backed up</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:2px;opacity:{{ it.labelOp }}">
+<div style="display:flex;align-items:center;gap:4px"><span style="font-weight:500">{{ it.label }}</span>
+<span onMouseEnter="{{ it.tipShow }}" onMouseLeave="{{ it.tipHide }}" style="position:relative;display:flex;cursor:help;pointer-events:auto">
+<span class="ui-icon-info" style="font-size:16px;color:var(--icon-default-no-bg)"></span>
+<sc-if value="{{ it.tipOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:24px;left:-12px;z-index:40;width:280px;padding:8px 12px;border:1px solid var(--color-border-default);border-radius:4px;background:var(--color-elevation-surface-default);box-shadow:var(--shadow-md);font-size:12px;line-height:18px;font-weight:400;color:var(--color-text-default)">{{ it.tip }}</div>
+</sc-if>
+</span>
+</div>
+<sc-if value="{{ it.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;line-height:16px;color:var(--color-text-subtle)">{{ it.note }}</div></sc-if>
 </div>
 </div>
 <sc-if value="{{ it.on }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:12px;padding-inline-start:42px">
-<div style="display:flex;align-items:center;gap:16px">
-<div style="flex:1;min-width:0">Stream profile</div>
-<x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.profile }}" options="{{ bk.profileOptions }}" onChange="{{ it.setProfile }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
-</div>
 <div style="display:flex;align-items:center;gap:16px">
 <div style="flex:1;min-width:0">Upload video that happened at</div>
 <x-import component-from-global-scope="LumanaDesignSystem_1b2e75.Select" value="{{ it.schedule }}" options="{{ scheduleOptions }}" onChange="{{ it.setSchedule }}" style="width:240px;min-width:0;max-width:100%" hint-size="240px,40px"></x-import>
@@ -319,6 +318,13 @@
 </div>
 </sc-if>
 </section>
+<sc-if value="{{ s.smart }}" hint-placeholder-val="{{ true }}">
+<div style="height:1px;background:var(--color-border-default)"></div>
+<section data-screen-label="Storage status" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-default)"><span class="ui-icon-storage" style="font-size:16px;color:var(--color-icon-default)"></span>{{ v.smartStatus }}</div>
+<div style="display:flex;gap:8px;font-size:12px;line-height:16px;color:var(--color-text-subtle)"><span class="ui-icon-info" style="font-size:14px;color:var(--color-icon-default)"></span>Retention is not guaranteed – smart storage clips are deleted when space is needed.</div>
+</section>
+</sc-if>
 </div>
 </form>
 
@@ -460,7 +466,7 @@ const OTHERS = [
 ];
 const BASE = {
   storage: true, schedule: 'all', stream: 'sub', encoding: false, profile: null, codec: 'h265', res: 'native', bitrate: '512',
-  general: '30', motionOn: true, motion: '60', threshold: '20', intOn: true, intDays: '90', extOn: true, extDays: '90',
+  storageType: 'always', maxRet: '30', general: '14', motionOn: true, motion: '30', threshold: '30', intOn: true, intDays: '60', extOn: true, extDays: '60',
   eventsOn: true, pre: '10', post: '5', smart: true, smartEmpty: false, backup: true, bkType: 'cloud', bkRet: '30', bkStorage: true, bkSchedule: 'all', bkStorageProfile: null, bkAlerts: false, bkAlertsSchedule: 'all', bkAlertsProfile: '1', newCam: false, hasSub: true,
   coreCapTB: 25, coreBaseLoad: 45, dialog: null, tip: false, toast: false,
 };
@@ -601,7 +607,10 @@ class Component extends DCLogic {
     this.afterReduce();
   }
 
-  eff(o) { return { ...o, intOn: o.eventsOn && o.intOn, extOn: o.eventsOn && o.extOn }; }
+  eff(o) {
+    o = o.storageType === 'motion' ? { ...o, motionOn: true, eventsOn: String(o.intDays ?? '').trim() !== '', extDays: o.intDays }
+      : o.storageType ? { ...o, general: o.maxRet, motionOn: false, eventsOn: false } : o;
+    return { ...o, intOn: o.eventsOn && o.intOn, extOn: o.eventsOn && o.extOn, smart: o.smart && o.stream !== 'main' }; }
 
   startResize(e) {
     e.preventDefault();
@@ -620,7 +629,7 @@ class Component extends DCLogic {
     const on = {
       save: () => this.save(), noop: (e) => e && e.preventDefault && e.preventDefault(),
       storage: set('storage'), schedule: set('schedule'), encoding: set('encoding'), codec: set('codec'), res: set('res'),
-      bitrate: set('bitrate', ev), general: set('general'), motion: (x) => this.setState(x === 'none' ? { motionOn: false } : { motionOn: true, motion: x }),
+      bitrate: set('bitrate', ev), general: set('general', ev), storageType: set('storageType'), maxRet: set('maxRet'), motion: set('motion', ev),
       events: (x) => this.setState(x === 'none' ? { eventsOn: false } : { eventsOn: true, intDays: x, extDays: x }),
       threshold: set('threshold', ev), intOn: set('intOn'), intDays: (e) => this.setState({ intDays: e.target.value, extDays: e.target.value }), extOn: set('extOn'),
       hasSub: (x) => this.setState((st) => {
@@ -675,17 +684,21 @@ class Component extends DCLogic {
       bk: {
         profileOptions: PROFILES.map((p) => ({ value: String(p.id), label: p.name })),
         items: (() => {
-          const only = raw.bkStorage !== raw.bkAlerts;
-          const mk = (k, label, profile, schKey, profKey) => {
-            const on = !!raw[k], locked = on && only;
-            return { label, on, locked, op: locked ? 0.5 : 1, pe: locked ? 'none' : 'auto', profile, schedule: raw[schKey],
-              toggle: (x) => { if (!x && locked) return; this.setState({ [k]: x }); },
-              setProfile: (x) => this.setState({ [profKey]: x }), setSchedule: (x) => this.setState({ [schKey]: x }) };
-          };
-          const storageDefault = String(s.encoding && raw.profile ? raw.profile : 2);
+          const alertsAvail = s.smart;
+          const alertsOn = alertsAvail && !!raw.bkAlerts;
+          const storageOn = !!raw.bkStorage || !alertsOn;
+          const mk = (k, label, on, locked, disabled, note, tip, schKey) => ({
+            label, on, op: locked || disabled ? 0.5 : 1, pe: locked || disabled ? 'none' : 'auto', labelOp: disabled ? 0.5 : 1,
+            hasNote: !!note, note, tip, tipOpen: raw.bkTip === k, schedule: raw[schKey],
+            tipShow: () => this.setState({ bkTip: k }), tipHide: () => this.setState({ bkTip: null }),
+            toggle: (x) => { if (!x && locked) return; this.setState({ [k]: x }); },
+            setSchedule: (x) => this.setState({ [schKey]: x }),
+          });
           return [
-            mk('bkStorage', 'Storage', raw.bkStorageProfile ?? storageDefault, 'bkSchedule', 'bkStorageProfile'),
-            mk('bkAlerts', 'Alerts', raw.bkAlertsProfile, 'bkAlertsSchedule', 'bkAlertsProfile'),
+            mk('bkStorage', 'Storage', storageOn, storageOn && !alertsOn, false, storageOn && !alertsOn && alertsAvail ? 'At least one video type must be backed up' : '',
+              'Backs up video from the selected recording stream', 'bkSchedule'),
+            mk('bkAlerts', 'Alerts', alertsOn, alertsOn && !raw.bkStorage, !alertsAvail, !alertsAvail ? 'Available when smart storage is on' : (alertsOn && !raw.bkStorage ? 'At least one video type must be backed up' : ''),
+              'Backs up the alert videos saved by smart storage', 'bkAlertsSchedule'),
           ];
         })(),
         typeOpts: [{ v: 'cloud', label: 'Cloud' }, { v: 'external', label: 'External' }].map((t) => {
@@ -693,6 +706,8 @@ class Component extends DCLogic {
           return { label: t.label, pick: () => this.setState({ bkType: t.v }), bg: a ? 'var(--color-background-button-primary-default)' : 'transparent', c: a ? 'var(--color-primary-white)' : 'var(--color-text-default)' };
         }),
       },
+      storageTypeOptions: [{ value: 'always', label: 'Always on' }, { value: 'motion', label: 'Motion based' }],
+      maxRetOptions: ['7', '14', '30', '60', '90', '365'].map((d) => ({ value: d, label: d + ' days' })),
       generalOptions: ['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` })),
       retentionOptions: [{ value: 'none', label: 'None' }, ...['30', '60', '90', '365'].map((d) => ({ value: d, label: `${d} days` }))],
       crumbs: ['Devices', 'Warehouse 3', 'Dock 4 — East', 'Storage'],
@@ -731,6 +746,8 @@ class Component extends DCLogic {
         invalid: Object.keys(err).length > 0,
         dim: s.storage ? 1 : 0.32, pe: s.storage ? 'auto' : 'none',
         encOff: !s.encoding,
+        isMotionType: s.storageType === 'motion', isAlwaysType: s.storageType !== 'motion',
+        typeDesc: s.storageType === 'motion' ? 'Full video for the first days, then only footage around motion, alerts and events' : 'Keeps every recorded minute for the whole retention period',
         motionVal: s.motionOn ? String(s.motion) : 'none', eventsVal: raw.eventsOn ? String(s.intDays) : 'none',
         motionSubDim: s.motionOn ? 1 : 0.5, motionSubPe: s.motionOn ? 'auto' : 'none',
         eventsSubDim: raw.eventsOn ? 1 : 0.5, eventsSubPe: raw.eventsOn ? 'auto' : 'none',
@@ -743,6 +760,10 @@ class Component extends DCLogic {
         bExt: err.ext ? BAD : 'var(--color-border-input-default)',
         anyEvents: s.intOn || s.extOn, bothEvents: both,
         showPrePost: s.smart,
+        smartDesc: s.stream === 'main'
+          ? 'Saves alert videos in high quality from the main stream. Not applicable when recording from the main stream, since all video is already in high quality.'
+          : 'Saves alert videos in high quality from the main stream while the sub stream is recorded.',
+        smartLocked: s.stream === 'main', smartOp: s.stream === 'main' ? 0.5 : 1, smartPe: s.stream === 'main' ? 'none' : 'auto',
         bands, ticks,
         smartStatus: s.smartEmpty ? 'No clips saved yet' : 'Oldest saved clip: Oct 2, 2026 (40 days ago)',
         basis: s.newCam ? 'Estimated from defaults' : 'Last 7 days', basisTone: s.newCam ? 'warning' : 'neutral',
